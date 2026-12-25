@@ -1,0 +1,617 @@
+package i18n
+
+import datetime
+import decimal
+import octets
+import std.format
+import std.parse
+import std.text
+import vec
+
+enum value {
+    text(String)
+    number(decimal.Decimal)
+    stamp(datetime.Stamp)
+}
+
+// The values that a message puts into its places.
+struct Values {
+    all vec.Map<value>
+
+    // Sets a text.
+    fn Text(&self, name String, value String) void {
+        discard self.all.Set(text.Copy(name), .text(text.Copy(value)))
+    }
+
+    // Sets a number.
+    fn Number(&self, name String, value decimal.Decimal) void {
+        discard self.all.Set(text.Copy(name), .number(value.Copy()))
+    }
+
+    // Sets a whole number.
+    fn Integer(&self, name String, value i64) void {
+        self.Number(name, decimal.FromI64(value, 0))
+    }
+
+    // Sets a moment.
+    fn Stamp(&self, name String, value datetime.Stamp) void {
+        discard self.all.Set(text.Copy(name), .stamp(value.At(value.Offset)))
+    }
+}
+
+// Starts without values.
+fn NewValues() Values {
+    Values { all = vec.NewMap<value>() }
+}
+
+enum kind {
+    text
+    // Is the number of the plural around it.
+    count
+    value
+    number
+    date
+    time
+    plural
+    ordinal
+    pick
+}
+
+// A piece of a message. The pieces of its choices follow it up to `end`.
+struct piece {
+    kind kind
+    // Holds the text, or the name of a value.
+    text String
+    style String
+    // Is taken from the count before a form is chosen.
+    offset i64
+    choices vec.Vec<choice>
+    end usize
+}
+
+struct choice {
+    key String
+    from usize
+    end usize
+}
+
+fn copyChoice(from choice) choice {
+    choice { key = text.Copy(from.key) from = from.from end = from.end }
+}
+
+fn copyPiece(from piece) piece {
+    var choices = vec.New<choice>()
+    from.choices.Each(fn(at usize, one choice) void capture(&choices) {
+        choices.Push(copyChoice(one))
+    })
+    piece {
+        kind = from.kind
+        text = text.Copy(from.text)
+        style = text.Copy(from.style)
+        offset = from.offset
+        choices = choices
+        end = from.end
+    }
+}
+
+struct scanner {
+    data octets.Octets
+    at usize
+    depth usize
+    out vec.Vec<piece>
+
+    fn peek(self) u64 {
+        if self.at >= self.data.Len() return 0
+        self.data.At(self.at)
+    }
+
+    fn skip(&self) void {
+        while self.peek() == 32 || (self.peek() >= 9 && self.peek() <= 13) {
+            self.at += 1
+        }
+    }
+
+    // Takes a sign after blanks.
+    fn takes(&self, sign u64) bool {
+        self.skip()
+        if self.peek() != sign return false
+        self.at += 1
+        true
+    }
+
+    fn word(&self) String {
+        self.skip()
+        const from = self.at
+        while !isEnd(self.peek()) {
+            self.at += 1
+        }
+        slice(self.data, from, self.at)
+    }
+
+    fn put(&self, kind kind, words String) usize {
+        self.out.Push(piece {
+            kind = kind
+            text = text.Copy(words)
+            style = ""
+            offset = 0
+            choices = vec.New<choice>()
+            end = 0
+        })
+        self.out.Len() - 1
+    }
+
+    // Reads a message up to its end or, inside of a choice, up to its bracket.
+    // `hasCount` tells that `#` is a number here.
+    fn message(&self, isInner bool, hasCount bool) String {
+        self.depth += 1
+        if self.depth > 40 return "a message is too deep"
+        var words = octets.New()
+        while self.at < self.data.Len() {
+            const code = self.peek()
+            if code == 125 && !isInner return "a bracket closes nothing"
+            if code == 125 {
+                break
+            }
+            self.at += 1
+            const isPlace = code == 123 || (code == 35 && hasCount)
+            if isPlace {
+                discard self.put(.text, slice(words, 0, words.Len()))
+                words.Clear()
+                const fault = self.place(code, hasCount)
+                if fault != "" return fault
+            } else {
+                self.plain(code, &words, hasCount)
+            }
+        }
+        discard self.put(.text, slice(words, 0, words.Len()))
+        self.depth -= 1
+        ""
+    }
+
+    fn place(&self, code u64, hasCount bool) String {
+        if code == 123 return self.argument(hasCount)
+        discard self.put(.count, "")
+        ""
+    }
+
+    fn plain(&self, code u64, &words octets.Octets, hasCount bool) void {
+        if code == 39 {
+            self.quoted(&words, hasCount)
+        } else {
+            words.Push(code)
+        }
+    }
+
+    // Reads after a quote. It begins plain text only before a sign that would
+    // mean something, and two of them are one that is meant.
+    fn quoted(&self, &words octets.Octets, hasCount bool) void {
+        const next = self.peek()
+        if next == 39 {
+            words.Push(39)
+            self.at += 1
+            return
+        }
+        const isSign = next == 123 || next == 125 || (next == 35 && hasCount)
+        if !isSign {
+            words.Push(39)
+            return
+        }
+        while self.at < self.data.Len() {
+            const code = self.peek()
+            self.at += 1
+            if code != 39 {
+                words.Push(code)
+                continue
+            }
+            if self.peek() != 39 {
+                return
+            }
+            words.Push(39)
+            self.at += 1
+        }
+    }
+
+    fn argument(&self, hasCount bool) String {
+        const name = self.word()
+        if name == "" return "a name is missing"
+        if self.takes(125) {
+            discard self.put(.value, name)
+            return ""
+        }
+        if !self.takes(44) return "a bracket is not closed after " + name
+        const sort = self.word()
+        const kind = kindOf(sort) else {
+            return "the kind of a value is not known: " + sort
+        }
+        self.formed(kind, name, hasCount)
+    }
+
+    // Reads what follows the kind of a value.
+    fn formed(&self, kind kind, name String, hasCount bool) String {
+        const at = self.put(kind, name)
+        const hasMore = self.takes(44)
+        if hasChoices(kind) {
+            if !hasMore {
+                return "the choices are missing after " + text.Copy(name)
+            }
+            return self.choices(at, kind != .pick, hasCount)
+        }
+        if hasMore {
+            const fault = self.style(at, kind)
+            if fault != "" return fault
+        }
+        if self.takes(125) return ""
+        "a bracket is not closed after " + text.Copy(name)
+    }
+
+    fn style(&self, at usize, kind kind) String {
+        const style = self.word()
+        if !isStyle(kind, style) return "the style is not known: " + style
+        discard self.out.Edit(at, fn(&one piece) void capture(style) {
+            one.style = text.Copy(style)
+        })
+        ""
+    }
+
+    fn choices(&self, at usize, isCount bool, hasCount bool) String {
+        var hasOther = false
+        while !self.takes(125) {
+            const key = self.word()
+            if key == "" return "a choice has no name"
+            var fault = ""
+            if isCount && text.StartsWith(key, "offset:") {
+                fault = self.offset(at, key)
+            } else {
+                hasOther = hasOther || key == "other"
+                fault = self.choice(at, key, isCount, hasCount)
+            }
+            if fault != "" return fault
+        }
+        if hasOther return ""
+        "the choice `other` is missing"
+    }
+
+    fn choice(
+        &self,
+        at usize,
+        key String,
+        isCount bool,
+        hasCount bool
+    ) String {
+        const isKnown = !isCount || isForm(key)
+        if !isKnown return "the form is not known: " + text.Copy(key)
+        if !self.takes(123) {
+            return "a bracket is missing after " + text.Copy(key)
+        }
+        const from = self.out.Len()
+        const fault = self.message(true, isCount || hasCount)
+        if fault != "" return fault
+        if !self.takes(125) {
+            return "a bracket is not closed after " + text.Copy(key)
+        }
+        const end = self.out.Len()
+        discard self.out.Edit(
+            at,
+            fn(&one piece) void capture(key, from, end) {
+                one.choices.Push(choice {
+                    key = text.Copy(key)
+                    from = from
+                    end = end
+                })
+                one.end = end
+            }
+        )
+        ""
+    }
+
+    fn offset(&self, at usize, key String) String {
+        const data = octets.FromText(key)
+        var digits = slice(data, 7, data.Len())
+        if digits == "" {
+            digits = self.word()
+        }
+        const value = parse.I64(digits) else {
+            return "an offset is no number"
+        }
+        discard self.out.Edit(at, fn(&one piece) void capture(value) {
+            one.offset = value
+        })
+        ""
+    }
+}
+
+fn isEnd(code u64) bool {
+    code <= 32 || code == 44 || code == 123 || code == 125
+}
+
+fn hasChoices(kind kind) bool {
+    kind == .plural || kind == .ordinal || kind == .pick
+}
+
+fn kindOf(name String) Option<kind> {
+    if name == "number" return .Some(.number)
+    if name == "date" return .Some(.date)
+    if name == "time" return .Some(.time)
+    if name == "plural" return .Some(.plural)
+    if name == "selectordinal" return .Some(.ordinal)
+    if name == "select" return .Some(.pick)
+    .None
+}
+
+fn isStyle(kind kind, style String) bool {
+    if kind == .number return style == "integer" || style == "percent"
+    styleSize(style).IsSome()
+}
+
+fn styleSize(style String) Option<Size> {
+    if style == "" || style == "medium" return .Some(.Medium)
+    if style == "short" return .Some(.Short)
+    if style == "long" return .Some(.Long)
+    if style == "full" return .Some(.Full)
+    .None
+}
+
+fn isForm(key String) bool {
+    const forms = ["zero", "one", "two", "few", "many", "other"]
+    for form in forms {
+        if form == key return true
+    }
+    const data = octets.FromText(key)
+    if data.Len() < 2 || data.At(0) != 61 return false
+    decimal.Parse(slice(data, 1, data.Len())).IsSome()
+}
+
+// A text of a program that was read, with places for values.
+struct Message {
+    pieces vec.Vec<piece>
+
+    // Writes the message with some values, the way a locale has them. A value
+    // that is missing or of another kind is a mistake.
+    fn Write(self, locale Locale, values Values) Result<String, String> {
+        var out = vec.NewText()
+        const end = self.pieces.Len()
+        const fault = self.write(locale, values, 0, end, "", &out)
+        if fault != "" return .Err(fault)
+        .Ok(out.Take())
+    }
+
+    fn write(
+        self,
+        locale Locale,
+        values Values,
+        from usize,
+        end usize,
+        count String,
+        &out vec.Text
+    ) String {
+        var at = from
+        while at < end {
+            const piece = self.pieces.At(at, copyPiece) else {
+                return "a piece is missing"
+            }
+            at += 1
+            if piece.kind == .text {
+                out.Add(piece.text)
+                continue
+            }
+            if piece.kind == .count {
+                out.Add(count)
+                continue
+            }
+            if piece.choices.Len() > 0 {
+                const fault = self.choose(locale, values, piece, count, &out)
+                if fault != "" return fault
+                at = piece.end
+                continue
+            }
+            const written = plain(locale, values, piece) else reason {
+                return reason
+            }
+            out.Add(written)
+        }
+        ""
+    }
+
+    fn choose(
+        self,
+        locale Locale,
+        values Values,
+        piece piece,
+        count String,
+        &out vec.Text
+    ) String {
+        if piece.kind == .pick {
+            const key = textValue(values, piece.text) else reason {
+                return reason
+            }
+            const one = choiceOf(piece, [key, "other"])
+            return self.write(locale, values, one.from, one.end, count, &out)
+        }
+        const number = numberValue(values, piece.text) else reason {
+            return reason
+        }
+        const offset = decimal.FromI64(piece.offset, 0)
+        const rest = number.Sub(offset).Trim()
+        var form = locale.Plural(rest)
+        if piece.kind == .ordinal {
+            form = chosen(locale.ordinal, rest)
+        }
+        const exact = "=" + number.Trim().Text()
+        const one = choiceOf(piece, [exact, form, "other"])
+        const inner = locale.Number(rest, 3)
+        self.write(locale, values, one.from, one.end, inner, &out)
+    }
+}
+
+// Finds the first of some choices that a piece has.
+fn choiceOf(piece piece, keys [String]) choice {
+    for key in keys {
+        var out Option<choice> = .None
+        piece.choices.Each(
+            fn(at usize, one choice) void capture(key, &out) {
+                if text.Equal(one.key, key) {
+                    out = .Some(copyChoice(one))
+                }
+            }
+        )
+        const found = out else {
+            continue
+        }
+        return found
+    }
+    choice { key = "" from = 0 end = 0 }
+}
+
+fn copyValue(from value) value {
+    match from {
+        text(value): .text(text.Copy(value))
+        number(value): .number(value.Copy())
+        stamp(value): .stamp(value.At(value.Offset))
+    }
+}
+
+fn valueAt(values Values, name String) Result<value, String> {
+    const found = values.all.At(name, copyValue) else {
+        return .Err("the value is missing: " + text.Copy(name))
+    }
+    .Ok(found)
+}
+
+fn textValue(values Values, name String) Result<String, String> {
+    const found = valueAt(values, name) else reason {
+        return .Err(reason)
+    }
+    match found {
+        text(value): .Ok(value)
+        number(value): .Ok(value.Text())
+        stamp(value): .Err("a moment is no choice: " + text.Copy(name))
+    }
+}
+
+fn numberValue(
+    values Values,
+    name String
+) Result<decimal.Decimal, String> {
+    const found = valueAt(values, name) else reason {
+        return .Err(reason)
+    }
+    match found {
+        number(value): .Ok(value)
+        _: .Err("the value is no number: " + text.Copy(name))
+    }
+}
+
+fn stampValue(
+    values Values,
+    name String
+) Result<datetime.Stamp, String> {
+    const found = valueAt(values, name) else reason {
+        return .Err(reason)
+    }
+    match found {
+        stamp(value): .Ok(value)
+        _: .Err("the value is no moment: " + text.Copy(name))
+    }
+}
+
+fn plain(
+    locale Locale,
+    values Values,
+    piece piece
+) Result<String, String> {
+    if piece.kind == .number {
+        const number = numberValue(values, piece.text) else reason {
+            return .Err(reason)
+        }
+        if piece.style == "percent" return .Ok(locale.Percent(number, 0))
+        if piece.style == "integer" return .Ok(locale.Number(number, 0))
+        return .Ok(locale.Number(number, 3))
+    }
+    if piece.kind == .date || piece.kind == .time {
+        const stamp = stampValue(values, piece.text) else reason {
+            return .Err(reason)
+        }
+        const size = styleSize(piece.style) else {
+            return .Err("the style is not known")
+        }
+        if piece.kind == .time return .Ok(locale.Time(stamp, size))
+        return .Ok(locale.Date(stamp.Date(), size))
+    }
+    const found = valueAt(values, piece.text) else reason {
+        return .Err(reason)
+    }
+    match found {
+        text(value): .Ok(value)
+        number(value): .Ok(locale.Number(value, 3))
+        stamp(value): .Ok(locale.DateTime(value, .Medium, .Short))
+    }
+}
+
+// Reads a message in the format of ICU, such as
+// `{count, plural, one {# file} other {# files}} by {name}`.
+fn ParseMessage(source String) Result<Message, String> {
+    var from = scanner {
+        data = octets.FromText(source)
+        at = 0
+        depth = 0
+        out = vec.New<piece>()
+    }
+    const fault = from.message(false, false)
+    if fault != "" {
+        return .Err(fault + ", at byte " + format.U64(u64.From(from.at)))
+    }
+    .Ok(done($from))
+}
+
+fn done($from scanner) Message {
+    const scanner { data at depth out } = from
+    Message { pieces = out }
+}
+
+// The messages of a program in one language, by names.
+struct Catalog {
+    // Writes the values.
+    Locale Locale
+    all vec.Map<Message>
+
+    // Adds a message. One that has the name already is replaced.
+    fn Add(&self, name String, source String) Result<void, String> {
+        const message = ParseMessage(source) else reason {
+            return .Err(text.Copy(name) + ": " + reason)
+        }
+        discard self.all.Set(text.Copy(name), $message)
+        .Ok
+    }
+
+    // Tells whether there is a message of this name.
+    fn Has(self, name String) bool {
+        self.all.Has(name)
+    }
+
+    // Writes a message with some values.
+    fn Say(self, name String, values Values) Result<String, String> {
+        var out = ""
+        var fault = "there is no message"
+        discard self.all.Visit(
+            name,
+            fn(one Message) void capture(self, values, &out, &fault) {
+                match one.Write(self.Locale, values) {
+                    Ok(written): {
+                        out = written
+                        fault = ""
+                    }
+                    Err(reason): {
+                        fault = reason
+                    }
+                }
+            }
+        )
+        if fault != "" return .Err(text.Copy(name) + ": " + fault)
+        .Ok(out)
+    }
+}
+
+// Starts without messages.
+fn NewCatalog($locale Locale) Catalog {
+    Catalog { Locale = locale all = vec.NewMap<Message>() }
+}

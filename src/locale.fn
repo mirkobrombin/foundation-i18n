@@ -1,0 +1,309 @@
+package i18n
+
+import octets
+import std.text
+import vec
+
+// The customs of a language, or of a language in a country. Making one reads
+// its data, so keep it when you need it often.
+struct Locale {
+    // Holds the name of the data that was found, such as `it` or `it-CH`.
+    Tag String
+    fields vec.Map<String>
+    cardinal String
+    ordinal String
+
+    fn field(self, name String) String {
+        const out = self.fields.At(name, copyText) else {
+            return ""
+        }
+        out
+    }
+
+    // Returns a part of a field.
+    fn part(self, name String, at usize) String {
+        const out = cut(self.field(name), 124).At(at, copyText) else {
+            return ""
+        }
+        out
+    }
+
+    // Returns the part of a field that begins with a name and `=`.
+    fn named(self, name String, key String) Option<String> {
+        var out Option<String> = .None
+        const start = octets.FromText(key + "=")
+        cut(self.field(name), 124).Each(
+            fn(at usize, one String) void capture(start, &out) {
+                const data = octets.FromText(one)
+                if data.Holds(start, 0) {
+                    out = .Some(slice(data, start.Len(), data.Len()))
+                }
+            }
+        )
+        out
+    }
+}
+
+fn copyText(value String) String {
+    text.Copy(value)
+}
+
+fn slice(data octets.Octets, from usize, end usize) String {
+    const out = data.Part(from, end).Text() else {
+        return ""
+    }
+    out
+}
+
+// Cuts a text at a sign.
+fn cut(value String, sign u64) vec.Vec<String> {
+    const data = octets.FromText(value)
+    var out = vec.New<String>()
+    var from usize = 0
+    while true {
+        const end = data.Find(sign, from) else {
+            break
+        }
+        out.Push(slice(data, from, end))
+        from = end + 1
+    }
+    out.Push(slice(data, from, data.Len()))
+    out
+}
+
+// Finds the customs of a locale. Names such as `it`, `de-AT`, `zh_Hant_HK` and
+// `en_US.UTF-8` are understood. A country that is not known gives the language
+// alone. Returns nothing when the language is not known.
+fn Find(tag String) Option<Locale> {
+    var name = tidy(tag)
+    while name != "" {
+        const other = lineOf(aliases(), name)
+        if other != "" {
+            name = other
+        }
+        const found = read(name)
+        if found.IsSome() return found
+        name = shorter(name)
+    }
+    .None
+}
+
+// Drops the last part of a name.
+fn shorter(name String) String {
+    const parts = cut(name, 45)
+    var out = ""
+    parts.Each(fn(at usize, one String) void capture(parts, &out) {
+        if at + 1 < parts.Len() {
+            out = joinTag(out, one)
+        }
+    })
+    out
+}
+
+fn joinTag(left String, right String) String {
+    if left == "" return text.Copy(right)
+    left + "-" + right
+}
+
+// Writes a name the way the data has it: `zh-Hant-HK`.
+fn tidy(tag String) String {
+    const data = octets.FromText(tag)
+    var clean = octets.New()
+    var at usize = 0
+    while at < data.Len() && at < 40 {
+        const code = data.At(at)
+        // The rest tells an encoding or another variant.
+        if code == 46 || code == 64 {
+            break
+        }
+        clean.Push(underlined(code))
+        at += 1
+    }
+    var out = ""
+    cut(slice(clean, 0, clean.Len()), 45).Each(
+        fn(at usize, one String) void capture(&out) {
+            out = joinTag(out, cased(one, at))
+        }
+    )
+    out
+}
+
+fn underlined(code u64) u64 {
+    if code == 95 return 45
+    code
+}
+
+fn cased(name String, at usize) String {
+    const data = octets.FromText(name)
+    var out = octets.New()
+    var place usize = 0
+    while place < data.Len() {
+        const isLarge = at > 0 &&
+            (data.Len() == 2 || (data.Len() == 4 && place == 0))
+        out.Push(largeOrSmall(data.At(place), isLarge))
+        place += 1
+    }
+    slice(out, 0, out.Len())
+}
+
+fn largeOrSmall(code u64, isLarge bool) u64 {
+    if isLarge && code >= 97 && code <= 122 return code - 32
+    if !isLarge && code >= 65 && code <= 90 return code + 32
+    code
+}
+
+// Returns what follows a name and a blank in a table.
+fn lineOf(table String, name String) String {
+    var out = ""
+    cut(table, 10).Each(fn(at usize, line String) void capture(name, &out) {
+        const data = octets.FromText(line)
+        const end = data.Find(32, 0) else {
+            return
+        }
+        if text.Equal(slice(data, 0, end), name) {
+            out = slice(data, end + 1, data.Len())
+        }
+    })
+    out
+}
+
+fn languageOf(name String) String {
+    const out = cut(name, 45).At(0, copyText) else {
+        return ""
+    }
+    out
+}
+
+fn read(name String) Option<Locale> {
+    const language = languageOf(name)
+    var place Option<usize> = .None
+    cut(languageNames(), 10).Each(
+        fn(at usize, one String) void capture(language, &place) {
+            if one != "" && text.Equal(one, language) {
+                place = .Some(at)
+            }
+        }
+    )
+    const at = place else {
+        return .None
+    }
+    const lines = cut(languageText(at), 10)
+    var fields = vec.NewMap<String>()
+    if !fill(lines, name, &fields) return .None
+    .Some(Locale {
+        Tag = text.Copy(name)
+        fields = fields
+        cardinal = rulesOf(cardinals(), name)
+        ordinal = rulesOf(ordinals(), name)
+    })
+}
+
+// Reads the fields of a locale, those of its parent first.
+fn fill(
+    lines vec.Vec<String>,
+    name String,
+    &fields vec.Map<String>
+) bool {
+    const start = octets.FromText("[" + text.Copy(name) + " ")
+    var at usize = 0
+    var isHere = false
+    while at < lines.Len() {
+        const line = octets.FromText(lineAt(lines, at))
+        at += 1
+        const isStart = line.Len() > 0 && line.At(0) == 91
+        if isHere && isStart {
+            break
+        }
+        if isHere {
+            keep(line, &fields)
+        }
+        if line.Holds(start, 0) {
+            isHere = true
+            const parent = slice(line, start.Len(), line.Len())
+            if parent != "" {
+                discard fill(lines, parent, &fields)
+            }
+        }
+    }
+    isHere
+}
+
+fn keep(line octets.Octets, &fields vec.Map<String>) void {
+    const end = line.Find(32, 0) else {
+        return
+    }
+    const value = shown(line.Part(end + 1, line.Len()))
+    discard fields.Set(slice(line, 0, end), $value)
+}
+
+// Puts the marks back that nobody can see.
+fn shown(value octets.Octets) String {
+    var out = octets.New()
+    var at usize = 0
+    while at < value.Len() {
+        const code = value.At(at)
+        at += 1
+        if code != 94 {
+            out.Push(code)
+            continue
+        }
+        const mark = markOf(value.At(at))
+        out.Add(mark)
+        at += 1
+    }
+    slice(out, 0, out.Len())
+}
+
+fn markOf(letter u64) octets.Octets {
+    const letters = octets.FromText("snrlctzjw")
+    const marks = [
+        "c2a0", "e280af", "e2808f", "e2808e", "d89c", "e28089", "e2808b",
+        "e2808c", "e2808d"
+    ]
+    for at, mark in marks {
+        if letters.At(at) == letter return hex(mark)
+    }
+    octets.New()
+}
+
+fn hex(value String) octets.Octets {
+    const out = octets.FromHex(value) else {
+        return octets.New()
+    }
+    out
+}
+
+// Returns the rules of a locale or of its language.
+fn rulesOf(table String, name String) String {
+    const language = languageOf(name)
+    var out = ""
+    var isExact = false
+    cut(table, 10).Each(
+        fn(
+            at usize,
+            line String
+        ) void capture(name, language, &out, &isExact) {
+            const data = octets.FromText(line)
+            const end = data.Find(59, 0) else {
+                return
+            }
+            const names = octets.FromText(" " + slice(data, 0, end) + " ")
+            const whole = octets.FromText(" " + text.Copy(name) + " ")
+            const short = octets.FromText(" " + text.Copy(language) + " ")
+            const isThis = names.FindPart(whole, 0).IsSome()
+            const isNear = !isExact && names.FindPart(short, 0).IsSome()
+            if isThis || isNear {
+                out = slice(data, end + 1, data.Len())
+                isExact = isThis
+            }
+        }
+    )
+    out
+}
+
+fn lineAt(lines vec.Vec<String>, at usize) String {
+    const out = lines.At(at, copyText) else {
+        return ""
+    }
+    out
+}

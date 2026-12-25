@@ -1,0 +1,182 @@
+package i18n
+
+import datetime
+import decimal
+import octets
+import std.format
+import std.fs
+import std.parse
+import std.text
+import vec
+
+fn decimalOf(value String) decimal.Decimal {
+    const out = decimal.Parse(value) else {
+        panic("no number: " + text.Copy(value))
+    }
+    out
+}
+
+fn integerOf(value String) i64 {
+    const out = parse.I64(value) else {
+        panic("no whole number: " + text.Copy(value))
+    }
+    out
+}
+
+fn stampOf(value String) datetime.Stamp {
+    datetime.FromUnix(integerOf(value))
+}
+
+fn sizeAt(value String, at usize) Size {
+    const size = styleSize(lineAt(cut(value, 32), at)) else {
+        panic("no size: " + text.Copy(value))
+    }
+    size
+}
+
+fn unitOf(name String) Unit {
+    const units [8]Unit = [
+        .Second, .Minute, .Hour, .Day, .Week, .Month, .Quarter, .Year
+    ]
+    for unit in units {
+        if unitName(unit) == name return unit
+    }
+    panic("no unit: " + text.Copy(name))
+}
+
+fn listOf(locale Locale, value String, isAnd bool) String {
+    const words = cut(value, 32)
+    const all = [
+        lineAt(words, 0), lineAt(words, 1), lineAt(words, 2), lineAt(words, 3)
+    ]
+    const field = "and" if isAnd else "or"
+    const count = words.Len()
+    if count == 1 return locale.joined(field, [lineAt(words, 0)])
+    if count == 2 {
+        return locale.joined(field, [lineAt(words, 0), lineAt(words, 1)])
+    }
+    if count == 3 {
+        return locale.joined(
+            field,
+            [lineAt(words, 0), lineAt(words, 1), lineAt(words, 2)]
+        )
+    }
+    if isAnd return locale.And(all)
+    locale.Or(all)
+}
+
+fn messageOf(locale Locale, value String, source String) String {
+    const words = cut(value, 32)
+    var values = NewValues()
+    values.Integer("n", integerOf(lineAt(words, 0)))
+    values.Text("who", lineAt(words, 1))
+    values.Stamp("d", datetime.FromUnix(1700000000))
+    const message = ParseMessage(source) else reason {
+        return reason
+    }
+    const out = message.Write(locale, values) else reason {
+        return reason
+    }
+    out
+}
+
+fn numberCase(locale Locale, fields vec.Vec<String>) String {
+    const kind = lineAt(fields, 0)
+    const value = decimalOf(lineAt(fields, 2))
+    const more = lineAt(fields, 3)
+    if kind == "money" return locale.Money(value, more)
+    if kind == "plural" return locale.Plural(value)
+    const most = usize.From(number(more))
+    if kind == "number" return locale.Number(value, most)
+    if kind == "fixed" return locale.Fixed(value, most)
+    locale.Percent(value, most)
+}
+
+fn dateCase(
+    locale Locale,
+    kind String,
+    stamp datetime.Stamp,
+    sizes String
+) String {
+    const size = sizeAt(sizes, 0)
+    if kind == "date" return locale.Date(stamp.Date(), size)
+    if kind == "time" return locale.Time(stamp, size)
+    locale.DateTime(stamp, size, sizeAt(sizes, 1))
+}
+
+fn made(locale Locale, fields vec.Vec<String>) String {
+    const kind = lineAt(fields, 0)
+    const value = lineAt(fields, 2)
+    const more = lineAt(fields, 3)
+    if kind == "date" || kind == "time" || kind == "both" {
+        return dateCase(locale, kind, stampOf(value), more)
+    }
+    if kind == "message" return messageOf(locale, value, more)
+    if kind == "and" || kind == "or" {
+        return listOf(locale, value, kind == "and")
+    }
+    if kind == "ordinal" return locale.Ordinal(integerOf(value))
+    if kind == "near" return locale.Near(integerOf(value), unitOf(more))
+    if kind == "relative" {
+        return locale.Relative(integerOf(value), unitOf(more))
+    }
+    numberCase(locale, fields)
+}
+
+// Node writes plain blanks where times have narrow ones.
+fn widened(value String, kind String) String {
+    const isDate = kind == "date" || kind == "time" || kind == "both"
+    if !isDate return text.Copy(value)
+    const data = octets.FromText(value)
+    const narrow = hex("e280af")
+    var out = octets.New()
+    var at usize = 0
+    while at < data.Len() {
+        if data.Holds(narrow, at) {
+            out.Push(32)
+            at += 3
+        } else {
+            out.Push(data.At(at))
+            at += 1
+        }
+    }
+    slice(out, 0, out.Len())
+}
+
+fn localeOf(name String) Locale {
+    const out = Find(name) else {
+        panic("not found: " + text.Copy(name))
+    }
+    out
+}
+
+test "locales write as ICU does" {
+    const file = fs.ReadTextSync("testdata/cases.txt", 16777216) else {
+        panic("cannot read the cases")
+    }
+    const lines = cut(file, 10)
+    var at usize = 0
+    var wrong = 0
+    var first = ""
+    var last = ""
+    var locale = localeOf("en")
+    while at + 1 < lines.Len() {
+        const fields = cut(lineAt(lines, at), 9)
+        at += 1
+        const name = lineAt(fields, 1)
+        if name != last {
+            locale = localeOf(name)
+            last = text.Copy(name)
+        }
+        const found = widened(made(locale, fields), lineAt(fields, 0))
+        if found != lineAt(fields, 4) {
+            wrong += 1
+            if wrong % 3 == 1 {
+                first += lineAt(lines, at - 1) + "\n  gives " + found + "\n"
+            }
+        }
+    }
+    if wrong > 0 {
+        panic(format.I64(i64.From(wrong)) + " wrong\n" + first)
+    }
+}

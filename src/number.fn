@@ -1,0 +1,290 @@
+package i18n
+
+import decimal
+import octets
+import std.text
+import unicode
+import vec
+
+// How a pattern such as `#,##0.00 ¤` writes numbers.
+struct shape {
+    prefix String
+    suffix String
+    // Holds what stands around numbers below zero, or two empty texts.
+    under String
+    after String
+    hasUnder bool
+    // Count the digits of the last group and of those before it.
+    group usize
+    more usize
+}
+
+fn shapeOf(pattern String) shape {
+    const halves = cut(pattern, 59)
+    const first = octets.FromText(lineAt(halves, 0))
+    const from = digitPlace(first, false)
+    const end = digitPlace(first, true)
+    var group usize = 0
+    var more usize = 0
+    var last Option<usize> = .None
+    var at = from
+    while at < end && first.At(at) != 46 {
+        if first.At(at) == 44 {
+            if last.IsSome() {
+                more = group
+            }
+            last = .Some(at)
+            group = 0
+        } else {
+            group += 1
+        }
+        at += 1
+    }
+    if last.IsNone() {
+        group = 0
+    }
+    const second = octets.FromText(lineAt(halves, 1))
+    const start = digitPlace(second, false)
+    const stop = digitPlace(second, true)
+    shape {
+        prefix = slice(first, 0, from)
+        suffix = slice(first, end, first.Len())
+        under = slice(second, 0, start)
+        after = slice(second, stop, second.Len())
+        hasUnder = halves.Len() > 1
+        group = group
+        more = group if more == 0 else more
+    }
+}
+
+// Finds where the digits of a pattern begin or end.
+fn digitPlace(data octets.Octets, isEnd bool) usize {
+    var first = data.Len()
+    var last = data.Len()
+    var at usize = 0
+    while at < data.Len() {
+        const code = data.At(at)
+        if code == 35 || code == 48 {
+            if first == data.Len() {
+                first = at
+            }
+            last = at + 1
+        }
+        at += 1
+    }
+    if isEnd return last
+    first
+}
+
+methods Locale {
+    // Writes digits the way the language has them.
+    fn digits(self, value String) String {
+        const all = self.field("digits")
+        if all == "" return text.Copy(value)
+        const signs = unicode.Codes(all)
+        const data = octets.FromText(value)
+        var out = vec.NewWords()
+        var at usize = 0
+        while at < data.Len() {
+            const code = data.At(at)
+            const isDigit = code >= 48 && code <= 57
+            if isDigit {
+                out.Push(signs.At(usize.From(code - 48)))
+            } else {
+                out.Push(code)
+            }
+            at += 1
+        }
+        unicode.FromCodes(out)
+    }
+
+    // Writes the digits of a number with groups and a point. The field holds
+    // both signs.
+    fn body(self, value decimal.Decimal, shape shape, field String) String {
+        const data = octets.FromText(value.Abs().Text())
+        const point = data.Find(46, 0) else {
+            return self.grouped(slice(data, 0, data.Len()), shape, field)
+        }
+        const whole = self.grouped(slice(data, 0, point), shape, field)
+        const rest = self.digits(slice(data, point + 1, data.Len()))
+        whole + self.part(field, 0) + rest
+    }
+
+    fn grouped(self, whole String, shape shape, field String) String {
+        const data = octets.FromText(whole)
+        const least = usize.From(number(self.field("least")))
+        const isShort = data.Len() < shape.group + least
+        if shape.group == 0 || isShort return self.digits(whole)
+        const sign = self.part(field, 1)
+        var out = vec.NewText()
+        var at usize = 0
+        while at < data.Len() {
+            const left = data.Len() - at
+            const isAfter = left > shape.group &&
+                (left - shape.group) % shape.more == 0
+            if at > 0 && (left == shape.group || isAfter) {
+                out.Add(sign)
+            }
+            out.Add(self.digits(slice(data, at, at + 1)))
+            at += 1
+        }
+        out.Take()
+    }
+
+    // Puts the signs of the language into the text around a number.
+    fn around(self, value String, money String) String {
+        const data = unicode.Codes(value)
+        var out = vec.NewText()
+        var isQuoted = false
+        var at usize = 0
+        while at < data.Len() {
+            const code = data.At(at)
+            at += 1
+            if code == 39 {
+                isQuoted = !isQuoted
+                continue
+            }
+            const sign u64 = 0
+            out.Add(self.signOf(sign if isQuoted else code, code, money))
+        }
+        out.Take()
+    }
+
+    fn signOf(self, sign u64, code u64, money String) String {
+        if sign == 45 return self.part("signs", 2)
+        if sign == 43 return self.part("signs", 3)
+        if sign == 37 return self.part("signs", 4)
+        if sign == 164 return text.Copy(money)
+        var one = vec.NewWords()
+        one.Push(code)
+        unicode.FromCodes(one)
+    }
+
+    fn written(
+        self,
+        value decimal.Decimal,
+        pattern String,
+        money String
+    ) String {
+        const shape = shapeOf(pattern)
+        const signs = "signs" if money == "" else "money-signs"
+        const body = self.body(value, shape, signs)
+        var before = text.Copy(shape.prefix)
+        var after = text.Copy(shape.suffix)
+        if value.IsNegative() {
+            if shape.hasUnder {
+                before = text.Copy(shape.under)
+                after = text.Copy(shape.after)
+            } else {
+                before = "-" + before
+            }
+        }
+        const left = self.around(before, money)
+        const right = self.around(after, money)
+        if money == "" return left + body + right
+        left + gap(before, money, true) + body + gap(after, money, false) +
+            right
+    }
+
+    // Writes a number with at most some digits after the point, and without
+    // zeros at its end. Halves are rounded away from zero, as here in all
+    // methods.
+    fn Number(self, value decimal.Decimal, most usize) String {
+        self.written(shortened(value, most), self.field("number"), "")
+    }
+
+    // Writes a number with exactly some digits after the point.
+    fn Fixed(self, value decimal.Decimal, places usize) String {
+        const rounded = value.Round(places, .HalfUp)
+        self.written(rounded, self.field("number"), "")
+    }
+
+    // Writes a whole number.
+    fn Integer(self, value i64) String {
+        const whole = decimal.FromI64(value, 0)
+        self.written(whole, self.field("number"), "")
+    }
+
+    // Writes a share as percents with at most some digits after the point, so
+    // that 0.25 is `25%`.
+    fn Percent(self, value decimal.Decimal, most usize) String {
+        const hundred = value.Mul(decimal.FromI64(100, 0))
+        self.written(shortened(hundred, most), self.field("percent"), "")
+    }
+
+    // Writes an amount of money in a currency such as `EUR`, with as many
+    // digits after the point as the currency has.
+    fn Money(self, value decimal.Decimal, currency String) String {
+        const places = moneyPlaces(currency)
+        const sign = self.Currency(currency)
+        const rounded = value.Round(places, .HalfUp)
+        const isWord = isLetterNext(self.field("money"), sign)
+        const field = "code" if isWord else "money"
+        self.written(rounded, self.field(field), sign)
+    }
+
+    // Returns the sign of a currency, such as `€` for `EUR`. A currency
+    // without one gives its letters back.
+    fn Currency(self, code String) String {
+        const sign = self.field("$" + text.Copy(code))
+        if sign == "" return text.Copy(code)
+        sign
+    }
+}
+
+fn shortened(value decimal.Decimal, most usize) decimal.Decimal {
+    if value.Places() <= most return value.Trim()
+    value.Round(most, .HalfUp).Trim()
+}
+
+fn moneyPlaces(currency String) usize {
+    var out usize = 2
+    const wanted = octets.FromText(" " + text.Copy(currency) + " ")
+    cut(moneyDigits(), 10).Each(
+        fn(at usize, line String) void capture(wanted, &out) {
+            const data = octets.FromText(line + " ")
+            if wanted.Len() > 2 && data.FindPart(wanted, 0).IsSome() {
+                out = usize.From(data.At(0) - 48)
+            }
+        }
+    )
+    out
+}
+
+// Returns the sign of a currency that stands next to the number.
+fn edgeOf(money String, isBefore bool) String {
+    const codes = unicode.Codes(money)
+    if codes.Len() == 0 return ""
+    var one = vec.NewWords()
+    const last = codes.Len() - 1
+    const first usize = 0
+    one.Push(codes.At(last if isBefore else first))
+    unicode.FromCodes(one)
+}
+
+// Tells whether a letter of the currency touches the number.
+fn isLetterNext(pattern String, money String) bool {
+    const shape = shapeOf(pattern)
+    const isBefore = text.EndsWith(shape.prefix, "¤")
+    const isAfter = text.StartsWith(shape.suffix, "¤")
+    if !isBefore && !isAfter return false
+    const edge = edgeOf(money, isBefore)
+    edge != "" && text.StartsWith(categoryOf(edge), "L")
+}
+
+fn categoryOf(sign String) String {
+    text.Copy(unicode.Category(unicode.Codes(sign).At(0)))
+}
+
+// Returns a blank when the currency would touch the digits, unless it ends in
+// a sign such as `$`.
+fn gap(near String, money String, isBefore bool) String {
+    const touches = isBefore && text.EndsWith(near, "¤")
+    const follows = !isBefore && text.StartsWith(near, "¤")
+    if !touches && !follows return ""
+    const edge = edgeOf(money, isBefore)
+    if edge == "" return ""
+    const kind = categoryOf(edge)
+    if text.StartsWith(kind, "S") || text.StartsWith(kind, "Z") return ""
+    slice(hex("c2a0"), 0, 2)
+}

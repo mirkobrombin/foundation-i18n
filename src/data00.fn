@@ -1,0 +1,2149 @@
+package i18n
+
+// Holds af.
+fn language0() String {
+    "[af \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "$ZAR R\n" +
+        "months-wide Januarie|Februarie|Maart|April|Mei|Junie|Julie|Augustu" +
+        "s|September|Oktober|November|Desember\n" +
+        "days-wide Sondag|Maandag|Dinsdag|Woensdag|Donderdag|Vrydag|Saterda" +
+        "g\n" +
+        "months-short Jan.|Feb.|Mrt.|Apr.|Mei|Jun.|Jul.|Aug.|Sep.|Okt.|Nov." +
+        "|Des.\n" +
+        "days-short So.|Ma.|Di.|Wo.|Do.|Vr.|Sa.\n" +
+        "own-months-wide Januarie|Februarie|Maart|April|Mei|Junie|Julie|Aug" +
+        "ustus|September|Oktober|November|Desember\n" +
+        "own-days-wide Sondag|Maandag|Dinsdag|Woensdag|Donderdag|Vrydag|Sat" +
+        "erdag\n" +
+        "own-months-short Jan.|Feb.|Mrt.|Apr.|Mei|Jun.|Jul.|Aug.|Sep.|Okt.|" +
+        "Nov.|Des.\n" +
+        "own-days-short So.|Ma.|Di.|Wo.|Do.|Vr.|Sa.\n" +
+        "halves vm.|nm.\n" +
+        "era n.C.\n" +
+        "dates EEEE dd MMMM y|dd MMMM y|dd MMM y|y-MM-dd\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'om' {0}|{1} 'om' {0}|{1} {0}|{1} {0}\n" +
+        "near-second 0=nou\n" +
+        "next-second one=oor {0} sekonde|other=oor {0} sekondes\n" +
+        "past-second one={0} sekonde gelede|other={0} sekondes gelede\n" +
+        "near-minute 0=hierdie minuut\n" +
+        "next-minute one=oor {0} minuut|other=oor {0} minute\n" +
+        "past-minute one={0} minuut gelede|other={0} minute gelede\n" +
+        "near-hour 0=hierdie uur\n" +
+        "next-hour one=oor {0} uur|other=oor {0} uur\n" +
+        "past-hour one={0} uur gelede|other={0} uur gelede\n" +
+        "near-day -2=eergister|-1=gister|0=vandag|1=môre|2=oormôre\n" +
+        "next-day one=oor {0} dag|other=oor {0} dae\n" +
+        "past-day one={0} dag gelede|other={0} dae gelede\n" +
+        "near-week -1=verlede week|0=hierdie week|1=volgende week\n" +
+        "next-week one=oor {0} week|other=oor {0} weke\n" +
+        "past-week one={0} week gelede|other={0} weke gelede\n" +
+        "near-month -1=verlede maand|0=vandeesmaand|1=volgende maand\n" +
+        "next-month one=oor {0} maand|other=oor {0} maande\n" +
+        "past-month one={0} maand gelede|other={0} maande gelede\n" +
+        "near-quarter -1=verlede kwartaal|0=hierdie kwartaal|1=volgende kwa" +
+        "rtaal\n" +
+        "next-quarter one=oor {0} kwartaal|other=oor {0} kwartale\n" +
+        "past-quarter one={0} kwartaal gelede|other={0} kwartale gelede\n" +
+        "near-year -1=verlede jaar|0=hierdie jaar|1=volgende jaar\n" +
+        "next-year one=oor {0} jaar|other=oor {0} jaar\n" +
+        "past-year one={0} jaar gelede|other={0} jaar gelede\n" +
+        "and {0} en {1}|{0}, {1}|{0}, {1}|{0} en {1}\n" +
+        "or {0} of {1}|{0}, {1}|{0}, {1}|{0} of {1}\n" +
+        "[af-NA af\n" +
+        "$NAD $\n" +
+        "times h:mm:ss^na|h:mm^na\n"
+}
+
+// Holds ak.
+fn language1() String {
+    "[ak \n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$GHS GH₵\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$IQD Irak dinaa\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF AAS\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide Ɔpɛpɔn|Ɔgyefoɔ|Ɔbɛnem|Oforisuo|Kɔtɔnimma|Ayɛwohomumu|K" +
+        "utawonsa|Ɔsanaa|Ɛbɔ|Ahinime|Obubuo|Ɔpɛnimma\n" +
+        "days-wide Sun|Dwoada|Benada|Wukuada|Yawoada|Fiada|Memeneda\n" +
+        "months-short Ɔpɛpɔn|Ɔgyefoɔ|Ɔbɛnem|Oforisuo|Kɔtɔnimma|Ayɛwohomumu|" +
+        "Kutawonsa|Ɔsanaa|Ɛbɔ|Ahinime|Obubuo|Ɔpɛnimma\n" +
+        "days-short Kwa|Dwo|Ben|Wuk|Yaw|Fia|Mem\n" +
+        "own-months-wide Ɔpɛpɔn|Ɔgyefoɔ|Ɔbɛnem|Oforisuo|Kɔtɔnimma|Ayɛwohomu" +
+        "mu|Kutawonsa|Ɔsanaa|Ɛbɔ|Ahinime|Obubuo|Ɔpɛnimma\n" +
+        "own-days-wide Sun|Dwoada|Benada|Wukuada|Yawoada|Fiada|Memeneda\n" +
+        "own-months-short Ɔpɛpɔn|Ɔgyefoɔ|Ɔbɛnem|Oforisuo|Kɔtɔnimma|Ayɛwohom" +
+        "umu|Kutawonsa|Ɔsanaa|Ɛbɔ|Ahinime|Obubuo|Ɔpɛnimma\n" +
+        "own-days-short Kwa|Dwo|Ben|Wuk|Yaw|Fia|Mem\n" +
+        "halves AN|ANW\n" +
+        "era KE\n" +
+        "dates EEE, d, MMMM, y|d, MMMM, y|d, MMM, y|d/M/yy\n" +
+        "times h:mm:ss^na|h:mm^na\n" +
+        "both {1} 'wɔ' {0}|{1} 'wɔ' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=seesei\n" +
+        "next-second one=simasin {0} mu|other=simasin {0} mu\n" +
+        "past-second one=simasin {0} a atwam|other=simasin {0} a atwam\n" +
+        "near-minute 0=sima yi\n" +
+        "next-minute one=sima {0} mu|other=sima {0} mu\n" +
+        "past-minute one=sima {0} a atwam|other=sima {0} a atwam\n" +
+        "near-hour 0=dɔnhwere yi\n" +
+        "next-hour one=dɔnhwere {0} mu|other=nnɔnhwere {0} mu\n" +
+        "past-hour one=dɔnhwere {0} a atwam|other=nnɔnhwere {0} a atwam\n" +
+        "near-day -1=nnora|0=ɛnnɛ|1=Ɔkyena\n" +
+        "next-day one=da {0} mu|other=nna {0} mu\n" +
+        "past-day one=da{0} a atwam|other=nna{0} a atwam\n" +
+        "near-week -1=nnawɔtwe a atwam|0=nnawɔtwe yi|1=nnawɔtwe a ɛdi hɔ\n" +
+        "next-week one=nnawɔtwe {0} mu|other=nnawɔtwe {0} mu\n" +
+        "past-week one=nnawɔtwe{0} a atwam|other=nnawɔtwe{0} a atwam\n" +
+        "near-month -1=bosome a atwam|0=bosome yi|1=bosome a ɛdi hɔ\n" +
+        "next-month one=bosome{0} mu|other=abosome{0} mu\n" +
+        "past-month one=-{0} bosome a atwam|other=abosome{0} a atwam\n" +
+        "near-quarter -1=kɔta a atwam|0=kɔta yi|1=kɔta a ɛdi hɔ\n" +
+        "next-quarter one=kɔta {0} mu|other=kɔta ahodoɔ {0} mu\n" +
+        "past-quarter one=kɔta {0} a atwam|other=kɔta ahodoɔ {0} a atwam\n" +
+        "near-year -1=afe a atwam|0=afe yi|1=afe a ɛdi hɔ\n" +
+        "next-year one=afe {0} mu|other=mfeɛ {0} mu\n" +
+        "past-year one=afe {0} a atwam|other=mfeɛ {0} a atwam\n" +
+        "and {0} ne {1}|{0}, {1}|{0}, {1}|{0}, ne {1}\n" +
+        "or {0} anaa {1}|{0}, {1}|{0}, {1}|{0}, anaa {1}\n"
+}
+
+// Holds am.
+fn language2() String {
+    "[am \n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD AU$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$ETB ብር\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide ጃንዋሪ|ፌብሩዋሪ|ማርች|ኤፕሪል|ሜይ|ጁን|ጁላይ|ኦገስት|ሴፕቴምበር|ኦክቶበር|ኖቬምበር|" +
+        "ዲሴምበር\n" +
+        "days-wide እሑድ|ሰኞ|ማክሰኞ|ረቡዕ|ሐሙስ|ዓርብ|ቅዳሜ\n" +
+        "months-short ጃን|ፌብ|ማርች|ኤፕሪ|ሜይ|ጁን|ጁላይ|ኦገስ|ሴፕቴ|ኦክቶ|ኖቬም|ዲሴም\n" +
+        "days-short እሑድ|ሰኞ|ማክሰ|ረቡዕ|ሐሙስ|ዓርብ|ቅዳሜ\n" +
+        "own-months-wide ጃንዋሪ|ፌብሩዋሪ|ማርች|ኤፕሪል|ሜይ|ጁን|ጁላይ|ኦገስት|ሴፕቴምበር|ኦክቶበር|ኖቬ" +
+        "ምበር|ዲሴምበር\n" +
+        "own-days-wide እሑድ|ሰኞ|ማክሰኞ|ረቡዕ|ሐሙስ|ዓርብ|ቅዳሜ\n" +
+        "own-months-short ጃን|ፌብ|ማርች|ኤፕሪ|ሜይ|ጁን|ጁላይ|ኦገስ|ሴፕቴ|ኦክቶ|ኖቬም|ዲሴም\n" +
+        "own-days-short እሑድ|ሰኞ|ማክሰ|ረቡዕ|ሐሙስ|ዓርብ|ቅዳሜ\n" +
+        "halves ጥዋት|ከሰዓት\n" +
+        "era ዓ/ም\n" +
+        "dates EEEE d MMMM y|d MMMM y|d MMM y|dd/MM/y\n" +
+        "times h:mm:ss a|h:mm a\n" +
+        "both {1} {0}|{1} {0}|{1} {0}|{1} {0}\n" +
+        "near-second 0=አሁን\n" +
+        "next-second one=በ{0} ሰከንድ ውስጥ|other=በ{0} ሰከንዶች ውስጥ\n" +
+        "past-second one=ከ{0} ሰከንድ በፊት|other=ከ{0} ሰከንዶች በፊት\n" +
+        "near-minute 0=ይህ ደቂቃ\n" +
+        "next-minute one=በ{0} ደቂቃ ውስጥ|other=በ{0} ደቂቃዎች ውስጥ\n" +
+        "past-minute one=ከ{0} ደቂቃ በፊት|other=ከ{0} ደቂቃዎች በፊት\n" +
+        "near-hour 0=ይህ ሰዓት\n" +
+        "next-hour one=በ{0} ሰዓት ውስጥ|other=በ{0} ሰዓቶች ውስጥ\n" +
+        "past-hour one=ከ{0} ሰዓት በፊት|other=ከ{0} ሰዓቶች በፊት\n" +
+        "near-day -2=ከትናንት ወዲያ|-1=ትናንት|0=ዛሬ|1=ነገ|2=ከነገ ወዲያ\n" +
+        "next-day one=በ{0} ቀን ውስጥ|other=በ{0} ቀናት ውስጥ\n" +
+        "past-day one=ከ{0} ቀን በፊት|other=ከ{0} ቀናት በፊት\n" +
+        "near-week -1=ያለፈው ሳምንት|0=በዚህ ሳምንት|1=የሚቀጥለው ሳምንት\n" +
+        "next-week one=በ{0} ሳምንት ውስጥ|other=በ{0} ሳምንታት ውስጥ\n" +
+        "past-week one=ከ{0} ሳምንት በፊት|other=ከ{0} ሳምንታት በፊት\n" +
+        "near-month -1=ያለፈው ወር|0=በዚህ ወር|1=የሚቀጥለው ወር\n" +
+        "next-month one=በ{0} ወር ውስጥ|other=በ{0} ወራት ውስጥ\n" +
+        "past-month one=ከ{0} ወር በፊት|other=ከ{0} ወራት በፊት\n" +
+        "near-quarter -1=የመጨረሻው ሩብ|0=ይህ ሩብ|1=የሚቀጥለው ሩብ\n" +
+        "next-quarter one=በ{0} ሩብ|other=በ{0} ሩብ\n" +
+        "past-quarter one={0} ሩብ በፊት|other={0} ሩብ በፊት\n" +
+        "near-year -1=ያለፈው ዓመት|0=በዚህ ዓመት|1=የሚቀጥለው ዓመት\n" +
+        "next-year one=በ{0} ዓመታት ውስጥ|other=በ{0} ዓመታት ውስጥ\n" +
+        "past-year one=ከ{0} ዓመት በፊት|other=ከ{0} ዓመታት በፊት\n" +
+        "and {0} እና {1}|{0}፣ {1}|{0}፣ {1}|{0} እና {1}\n" +
+        "or {0} ወይም {1}|{0}፣ {1}|{0}፣ {1}|{0} ወይም {1}\n"
+}
+
+// Holds ar.
+fn language3() String {
+    "[ar \n" +
+        "signs .|,|^l-|^l+|^l%^l\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ^r#,##0.00^s¤;^r-#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤;^r-#,##0.00^s¤\n" +
+        "$AED د.إ.^r\n" +
+        "$AUD AU$\n" +
+        "$BHD د.ب.^r\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$DZD د.ج.^r\n" +
+        "$EGP ج.م.^r\n" +
+        "$EUR €\n" +
+        "$GBP UK£\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$IQD د.ع.^r\n" +
+        "$IRR ر.إ.\n" +
+        "$JOD د.أ.^r\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$KWD د.ك.^r\n" +
+        "$LBP ل.ل.^r\n" +
+        "$LYD د.ل.^r\n" +
+        "$MAD د.م.^r\n" +
+        "$MRU أ.م.\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$OMR ر.ع.^r\n" +
+        "$QAR ر.ق.^r\n" +
+        "$SAR ر.س.^r\n" +
+        "$SDD د.س.^r\n" +
+        "$SDG ج.س.\n" +
+        "$SYP ل.س.^r\n" +
+        "$THB ฿\n" +
+        "$TND د.ت.^r\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "$YER ر.ي.^r\n" +
+        "months-wide يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|" +
+        "أكتوبر|نوفمبر|ديسمبر\n" +
+        "days-wide الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت\n" +
+        "months-short يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر" +
+        "|أكتوبر|نوفمبر|ديسمبر\n" +
+        "days-short الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت\n" +
+        "own-months-wide يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبت" +
+        "مبر|أكتوبر|نوفمبر|ديسمبر\n" +
+        "own-days-wide الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت" +
+        "\n" +
+        "own-months-short يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سب" +
+        "تمبر|أكتوبر|نوفمبر|ديسمبر\n" +
+        "own-days-short الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت" +
+        "\n" +
+        "halves ص|م\n" +
+        "era م\n" +
+        "dates EEEE، d MMMM y|d MMMM y|dd^r/MM^r/y|d^r/M^r/y\n" +
+        "times h:mm:ss a|h:mm a\n" +
+        "both {1} في {0}|{1} في {0}|{1}، {0}|{1}، {0}\n" +
+        "near-second 0=الآن\n" +
+        "next-second zero=خلال {0} ثانية|one=خلال ثانية واحدة|two=خلال ثاني" +
+        "تين|few=خلال {0} ثوانٍ|many=خلال {0} ثانية|other=خلال {0} ثانية\n" +
+        "past-second zero=قبل {0} ثانية|one=قبل ثانية واحدة|two=قبل ثانيتين" +
+        "|few=قبل {0} ثوانِ|many=قبل {0} ثانية|other=قبل {0} ثانية\n" +
+        "near-minute 0=هذه الدقيقة\n" +
+        "next-minute zero=خلال {0} دقيقة|one=خلال دقيقة واحدة|two=خلال دقيق" +
+        "تين|few=خلال {0} دقائق|many=خلال {0} دقيقة|other=خلال {0} دقيقة\n" +
+        "past-minute zero=قبل {0} دقيقة|one=قبل دقيقة واحدة|two=قبل دقيقتين" +
+        "|few=قبل {0} دقائق|many=قبل {0} دقيقة|other=قبل {0} دقيقة\n" +
+        "near-hour 0=الساعة الحالية\n" +
+        "next-hour zero=خلال {0} ساعة|one=خلال ساعة واحدة|two=خلال ساعتين|f" +
+        "ew=خلال {0} ساعات|many=خلال {0} ساعة|other=خلال {0} ساعة\n" +
+        "past-hour zero=قبل {0} ساعة|one=قبل ساعة واحدة|two=قبل ساعتين|few=" +
+        "قبل {0} ساعات|many=قبل {0} ساعة|other=قبل {0} ساعة\n" +
+        "near-day -2=أول أمس|-1=أمس|0=اليوم|1=غدًا|2=بعد الغد\n" +
+        "next-day zero=خلال {0} يوم|one=خلال يوم واحد|two=خلال يومين|few=خل" +
+        "ال {0} أيام|many=خلال {0} يومًا|other=خلال {0} يوم\n" +
+        "past-day zero=قبل {0} يوم|one=قبل يوم واحد|two=قبل يومين|few=قبل {" +
+        "0} أيام|many=قبل {0} يومًا|other=قبل {0} يوم\n" +
+        "near-week -1=الأسبوع الماضي|0=هذا الأسبوع|1=الأسبوع القادم\n" +
+        "next-week zero=خلال {0} أسبوع|one=خلال أسبوع واحد|two=خلال أسبوعين" +
+        "|few=خلال {0} أسابيع|many=خلال {0} أسبوعًا|other=خلال {0} أسبوع\n" +
+        "past-week zero=قبل {0} أسبوع|one=قبل أسبوع واحد|two=قبل أسبوعين|fe" +
+        "w=قبل {0} أسابيع|many=قبل {0} أسبوعًا|other=قبل {0} أسبوع\n" +
+        "near-month -1=الشهر الماضي|0=هذا الشهر|1=الشهر القادم\n" +
+        "next-month zero=خلال {0} شهر|one=خلال شهر واحد|two=خلال شهرين|few=" +
+        "خلال {0} أشهر|many=خلال {0} شهرًا|other=خلال {0} شهر\n" +
+        "past-month zero=قبل {0} شهر|one=قبل شهر واحد|two=قبل شهرين|few=قبل" +
+        " {0} أشهر|many=قبل {0} شهرًا|other=قبل {0} شهر\n" +
+        "near-quarter -1=الربع الأخير|0=هذا الربع|1=الربع القادم\n" +
+        "next-quarter zero=خلال {0} ربع سنة|one=خلال ربع سنة واحد|two=خلال " +
+        "ربعي سنة|few=خلال {0} أرباع سنة|many=خلال {0} ربع سنة|other=خلال {" +
+        "0} ربع سنة\n" +
+        "past-quarter zero=قبل {0} ربع سنة|one=قبل ربع سنة واحد|two=قبل ربع" +
+        "ي سنة|few=قبل {0} أرباع سنة|many=قبل {0} ربع سنة|other=قبل {0} ربع" +
+        " سنة\n" +
+        "near-year -1=السنة الماضية|0=السنة الحالية|1=السنة القادمة\n" +
+        "next-year zero=خلال {0} سنة|one=خلال سنة واحدة|two=خلال سنتين|few=" +
+        "خلال {0} سنوات|many=خلال {0} سنة|other=خلال {0} سنة\n" +
+        "past-year zero=قبل {0} سنة|one=قبل سنة واحدة|two=قبل سنتين|few=قبل" +
+        " {0} سنوات|many=قبل {0} سنة|other=قبل {0} سنة\n" +
+        "and {0} و{1}|{0} و{1}|{0} و{1}|{0} و{1}\n" +
+        "or {0} أو {1}|{0} أو {1}|{0} أو {1}|{0} أو {1}\n" +
+        "[ar-AE ar\n" +
+        "near-year -1=السنة الماضية|0=هذه السنة|1=السنة التالية\n" +
+        "[ar-BH ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-DJ ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$DJF Fdj\n" +
+        "[ar-DZ ar\n" +
+        "signs ,|.|^l-|^l+|^l%^l\n" +
+        "money-signs ,|.\n" +
+        "months-wide جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|أكتو" +
+        "بر|نوفمبر|ديسمبر\n" +
+        "months-short جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|أكت" +
+        "وبر|نوفمبر|ديسمبر\n" +
+        "own-months-wide جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|" +
+        "أكتوبر|نوفمبر|ديسمبر\n" +
+        "own-months-short جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر" +
+        "|أكتوبر|نوفمبر|ديسمبر\n" +
+        "[ar-EG ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-EH ar\n" +
+        "[ar-ER ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$ERN Nfk\n" +
+        "[ar-IL ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "times H:mm:ss|H:mm\n" +
+        "[ar-IQ ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول" +
+        "|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلو" +
+        "ل|تشرين^sالأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أ" +
+        "يلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|" +
+        "أيلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "[ar-JO ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول" +
+        "|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلو" +
+        "ل|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أ" +
+        "يلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|" +
+        "أيلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "[ar-KM ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$KMF CF\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "[ar-KW ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-LB ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$SDG SDG\n" +
+        "months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول" +
+        "|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلو" +
+        "ل|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أ" +
+        "يلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|" +
+        "أيلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "[ar-LY ar\n" +
+        "signs ,|.|^l-|^l+|^l%^l\n" +
+        "money-signs ,|.\n" +
+        "[ar-MA ar\n" +
+        "signs ,|.|^l-|^l+|^l%^l\n" +
+        "money-signs ,|.\n" +
+        "months-wide يناير|فبراير|مارس|أبريل|ماي|يونيو|يوليوز|غشت|شتنبر|أكت" +
+        "وبر|نونبر|دجنبر\n" +
+        "months-short يناير|فبراير|مارس|أبريل|ماي|يونيو|يوليوز|غشت|شتنبر|أك" +
+        "توبر|نونبر|دجنبر\n" +
+        "own-months-wide يناير|فبراير|مارس|أبريل|ماي|يونيو|يوليوز|غشت|شتنبر" +
+        "|أكتوبر|نونبر|دجنبر\n" +
+        "own-months-short يناير|فبراير|مارس|أبريل|ماي|يونيو|يوليوز|غشت|شتنب" +
+        "ر|أكتوبر|نونبر|دجنبر\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "[ar-MR ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "months-wide يناير|فبراير|مارس|إبريل|مايو|يونيو|يوليو|أغشت|شتمبر|أك" +
+        "توبر|نوفمبر|دجمبر\n" +
+        "months-short يناير|فبراير|مارس|إبريل|مايو|يونيو|يوليو|أغشت|شتمبر|أ" +
+        "كتوبر|نوفمبر|دجمبر\n" +
+        "own-months-wide يناير|فبراير|مارس|إبريل|مايو|يونيو|يوليو|أغشت|شتمب" +
+        "ر|أكتوبر|نوفمبر|دجمبر\n" +
+        "own-months-short يناير|فبراير|مارس|إبريل|مايو|يونيو|يوليو|أغشت|شتم" +
+        "بر|أكتوبر|نوفمبر|دجمبر\n" +
+        "[ar-OM ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-PS ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول" +
+        "|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلو" +
+        "ل|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أ" +
+        "يلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|" +
+        "أيلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "[ar-QA ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-SA ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-SD ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-SO ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$SOS S\n" +
+        "[ar-SS ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "$GBP GB£\n" +
+        "$SSP £\n" +
+        "[ar-SY ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول" +
+        "|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلو" +
+        "ل|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-wide كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أ" +
+        "يلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "own-months-short كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|" +
+        "أيلول|تشرين الأول|تشرين الثاني|كانون الأول\n" +
+        "[ar-TD ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n" +
+        "[ar-TN ar\n" +
+        "signs ,|.|^l-|^l+|^l%^l\n" +
+        "money-signs ,|.\n" +
+        "months-wide جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|أكتو" +
+        "بر|نوفمبر|ديسمبر\n" +
+        "months-short جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|أكت" +
+        "وبر|نوفمبر|ديسمبر\n" +
+        "own-months-wide جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر|" +
+        "أكتوبر|نوفمبر|ديسمبر\n" +
+        "own-months-short جانفي|فيفري|مارس|أفريل|ماي|جوان|جويلية|أوت|سبتمبر" +
+        "|أكتوبر|نوفمبر|ديسمبر\n" +
+        "[ar-YE ar\n" +
+        "digits ٠١٢٣٤٥٦٧٨٩\n" +
+        "signs ٫|٬|^c-|^c+|٪^c\n" +
+        "money-signs ٫|٬\n" +
+        "money ^r#,##0.00^s¤\n" +
+        "code ^r#,##0.00^s¤\n"
+}
+
+// Holds as.
+fn language4() String {
+    "[as \n" +
+        "digits ০১২৩৪৫৬৭৮৯\n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##,##0.###\n" +
+        "percent #,##,##0%\n" +
+        "money ¤^s#,##,##0.00\n" +
+        "code ¤^s#,##,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide জানুৱাৰী|ফেব্ৰুৱাৰী|মাৰ্চ|এপ্ৰিল|মে’|জুন|জুলাই|আগষ্ট|ছে" +
+        "প্তেম্বৰ|অক্টোবৰ|নৱেম্বৰ|ডিচেম্বৰ\n" +
+        "days-wide দেওবাৰ|সোমবাৰ|মঙ্গলবাৰ|বুধবাৰ|বৃহস্পতিবাৰ|শুক্ৰবাৰ|শনিবা" +
+        "ৰ\n" +
+        "months-short জানু|ফেব্ৰু|মাৰ্চ|এপ্ৰিল|মে’|জুন|জুলাই|আগ|ছেপ্তে|অক্টো" +
+        "|নৱে|ডিচে\n" +
+        "days-short দেও|সোম|মঙ্গল|বুধ|বৃহ|শুক্ৰ|শনি\n" +
+        "own-months-wide জানুৱাৰী|ফেব্ৰুৱাৰী|মাৰ্চ|এপ্ৰিল|মে’|জুন|জুলাই|আগষ্" +
+        "ট|ছেপ্তেম্বৰ|অক্টোবৰ|নৱেম্বৰ|ডিচেম্বৰ\n" +
+        "own-days-wide দেওবাৰ|সোমবাৰ|মঙ্গলবাৰ|বুধবাৰ|বৃহস্পতিবাৰ|শুক্ৰবাৰ|শ" +
+        "নিবাৰ\n" +
+        "own-months-short জানু|ফেব্ৰু|মাৰ্চ|এপ্ৰিল|মে’|জুন|জুলাই|আগ|ছেপ্তে|" +
+        "অক্টো|নৱে|ডিচে\n" +
+        "own-days-short দেও|সোম|মঙ্গল|বুধ|বৃহ|শুক্ৰ|শনি\n" +
+        "halves পূৰ্বাহ্ন|অপৰাহ্ন\n" +
+        "era খ্ৰীঃ\n" +
+        "dates EEEE, d MMMM, y|d MMMM, y|dd-MM-y|d-M-y\n" +
+        "times a h.mm.ss|a h.mm\n" +
+        "both {1} 'at' {0}|{1} 'at' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=এতিয়া\n" +
+        "next-second one={0} ছেকেণ্ডত|other={0} ছেকেণ্ডত\n" +
+        "past-second one={0} ছেকেণ্ড পূৰ্বে|other={0} ছেকেণ্ড পূৰ্বে\n" +
+        "near-minute 0=এইটো মিনিটত\n" +
+        "next-minute one={0} মিনিটত|other={0} মিনিটত\n" +
+        "past-minute one={0} মিনিট পূৰ্বে|other={0} মিনিট পূৰ্বে\n" +
+        "near-hour 0=এইটো ঘণ্টাত\n" +
+        "next-hour one={0} ঘণ্টাত|other={0} ঘণ্টাত\n" +
+        "past-hour one={0} ঘণ্টা পূৰ্বে|other={0} ঘণ্টা পূৰ্বে\n" +
+        "near-day -2=পৰহি|-1=কালি|0=আজি|1=কাইলৈ|2=পৰহিলৈ\n" +
+        "next-day one={0} দিনত|other={0} দিনত\n" +
+        "past-day one={0} দিন পূৰ্বে|other={0} দিন পূৰ্বে\n" +
+        "near-week -1=যোৱা সপ্তাহ|0=এই সপ্তাহ|1=অহা সপ্তাহ\n" +
+        "next-week one={0} সপ্তাহত|other={0} সপ্তাহত\n" +
+        "past-week one={0} সপ্তাহ পূৰ্বে|other={0} সপ্তাহ পূৰ্বে\n" +
+        "near-month -1=যোৱা মাহ|0=এই মাহ|1=অহা মাহ\n" +
+        "next-month one={0} মাহত|other={0} মাহত\n" +
+        "past-month one={0} মাহ পূৰ্বে|other={0} মাহ পূৰ্বে\n" +
+        "near-quarter -1=যোৱা তিনি মাহ|0=এই তিনি মাহ|1=অহা তিনি মাহ\n" +
+        "next-quarter one={0} তিনি মাহত|other={0} তিনি মাহত\n" +
+        "past-quarter one={0} তিনি মাহ পূৰ্বে|other={0} তিনি মাহ পূৰ্বে\n" +
+        "near-year -1=যোৱা বছৰ|0=এই বছৰ|1=অহা বছৰ\n" +
+        "next-year one={0} বছৰত|other={0} বছৰত\n" +
+        "past-year one={0} বছৰৰ পূৰ্বে|other={0} বছৰৰ পূৰ্বে\n" +
+        "and {0} আৰু {1}|{0}, {1}|{0}, {1}|{0} আৰু {1}\n" +
+        "or {0} বা {1}|{0}, {1}|{0}, {1}|{0} বা {1}\n"
+}
+
+// Holds az.
+fn language5() String {
+    "[az \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD A$\n" +
+        "$AZN ₼\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide yanvar|fevral|mart|aprel|may|iyun|iyul|avqust|sentyabr" +
+        "|oktyabr|noyabr|dekabr\n" +
+        "days-wide bazar|bazar ertəsi|çərşənbə axşamı|çərşənbə|cümə axşamı|" +
+        "cümə|şənbə\n" +
+        "months-short yan|fev|mar|apr|may|iyn|iyl|avq|sen|okt|noy|dek\n" +
+        "days-short B.|B.e.|Ç.a.|Ç.|C.a.|C.|Ş.\n" +
+        "own-months-wide yanvar|fevral|mart|aprel|may|iyun|iyul|avqust|sent" +
+        "yabr|oktyabr|noyabr|dekabr\n" +
+        "own-days-wide bazar|bazar ertəsi|çərşənbə axşamı|çərşənbə|cümə axş" +
+        "amı|cümə|şənbə\n" +
+        "own-months-short yan|fev|mar|apr|may|iyn|iyl|avq|sen|okt|noy|dek\n" +
+        "own-days-short B.|B.E.|Ç.A.|Ç.|C.A.|C.|Ş.\n" +
+        "halves AM|PM\n" +
+        "era y.e.\n" +
+        "dates d MMMM y, EEEE|d MMMM y|d MMM y|dd.MM.yy\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1}/{0}|{1}/{0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=indi\n" +
+        "next-second one={0} saniyə ərzində|other={0} saniyə ərzində\n" +
+        "past-second one={0} saniyə öncə|other={0} saniyə öncə\n" +
+        "near-minute 0=bu dəqiqə\n" +
+        "next-minute one={0} dəqiqə ərzində|other={0} dəqiqə ərzində\n" +
+        "past-minute one={0} dəqiqə öncə|other={0} dəqiqə öncə\n" +
+        "near-hour 0=bu saat\n" +
+        "next-hour one={0} saat ərzində|other={0} saat ərzində\n" +
+        "past-hour one={0} saat öncə|other={0} saat öncə\n" +
+        "near-day -1=dünən|0=bu gün|1=sabah\n" +
+        "next-day one={0} gün ərzində|other={0} gün ərzində\n" +
+        "past-day one={0} gün öncə|other={0} gün öncə\n" +
+        "near-week -1=keçən həftə|0=bu həftə|1=gələn həftə\n" +
+        "next-week one={0} həftə ərzində|other={0} həftə ərzində\n" +
+        "past-week one={0} həftə öncə|other={0} həftə öncə\n" +
+        "near-month -1=keçən ay|0=bu ay|1=gələn ay\n" +
+        "next-month one={0} ay ərzində|other={0} ay ərzində\n" +
+        "past-month one={0} ay öncə|other={0} ay öncə\n" +
+        "near-quarter -1=keçən rüb|0=bu rüb|1=gələn rüb\n" +
+        "next-quarter one={0} rüb ərzində|other={0} rüb ərzində\n" +
+        "past-quarter one={0} rüb öncə|other={0} rüb öncə\n" +
+        "near-year -1=keçən il|0=bu il|1=gələn il\n" +
+        "next-year one={0} il ərzində|other={0} il ərzində\n" +
+        "past-year one={0} il öncə|other={0} il öncə\n" +
+        "and {0} və {1}|{0}, {1}|{0}, {1}|{0} və {1}\n" +
+        "or {0} yaxud {1}|{0}, {1}|{0}, {1}|{0}, yaxud {1}\n" +
+        "[az-Latn az\n"
+}
+
+// Holds ba.
+fn language6() String {
+    "[ba \n" +
+        "signs .|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$RUR р.\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F CFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide ғинуар|февраль|март|апрель|май|июнь|июль|август|сентяб" +
+        "рь|октябрь|ноябрь|декабрь\n" +
+        "days-wide йәкшәмбе|дүшәмбе|шишәмбе|шаршамбы|кесаҙна|йома|шәмбе\n" +
+        "months-short ғин.|фев.|мар.|апр.|май|июн.|июл.|авг.|сент.|окт.|ноя" +
+        "б.|дек.\n" +
+        "days-short йәк.|дүш.|шиш.|шар.|кес.|йом.|шәм.\n" +
+        "own-months-wide ғинуар|февраль|март|апрель|май|июнь|июль|август|се" +
+        "нтябрь|октябрь|ноябрь|декабрь\n" +
+        "own-days-wide йәкшәмбе|дүшәмбе|шишәмбе|шаршамбы|кесаҙна|йома|шәмбе" +
+        "\n" +
+        "own-months-short ғин.|фев.|мар.|апр.|май|июн.|июл.|авг.|сент.|окт." +
+        "|нояб.|дек.\n" +
+        "own-days-short йәк.|дүш.|шиш.|шар.|кес.|йом.|шәм.\n" +
+        "halves AM|PM\n" +
+        "era б.э.\n" +
+        "dates d MMMM, EEEE, y 'й'.|d MMMM, y 'й'.|d MMM, y 'й'.|dd.MM.y\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=хәҙер\n" +
+        "next-second other={0} секундтан\n" +
+        "past-second other={0} секунд элек\n" +
+        "near-minute 0=был минутта\n" +
+        "next-minute other={0} минуттан\n" +
+        "past-minute other={0} минут элек\n" +
+        "near-hour 0=был сәғәттә\n" +
+        "next-hour other={0} сәғәттән\n" +
+        "past-hour other={0} сәғәт элек\n" +
+        "near-day -1=кисә|0=бөгөн|1=иртәгә\n" +
+        "next-day other={0} көндән\n" +
+        "past-day other={0} көн элек\n" +
+        "near-week -1=үткән аҙнала|0=был аҙнала|1=киләһе аҙнала\n" +
+        "next-week other={0} аҙнанан\n" +
+        "past-week other={0} аҙна элек\n" +
+        "near-month -1=үткән айҙа|0=был айҙа|1=киләһе айҙа\n" +
+        "next-month other={0} айҙан\n" +
+        "past-month other={0} ай элек\n" +
+        "near-quarter -1=үткән кварталда|0=был кварталда|1=киләһе кварталда" +
+        "\n" +
+        "next-quarter other={0} кварталдан\n" +
+        "past-quarter other={0} квартал элек\n" +
+        "near-year -1=былтыр|0=быйыл|1=киләһе йылда\n" +
+        "next-year other={0} йылдан\n" +
+        "past-year other={0} йыл элек\n" +
+        "and {0} һәм {1}|{0}, {1}|{0}, {1}|{0} һәм {1}\n" +
+        "or {0} йәки {1}|{0}, {1}|{0}, {1}|{0} йәки {1}\n"
+}
+
+// Holds be.
+fn language7() String {
+    "[be \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 2\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD A$\n" +
+        "$BYN Br\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY ¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$RUB ₽\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide студзеня|лютага|сакавіка|красавіка|мая|чэрвеня|ліпеня|" +
+        "жніўня|верасня|кастрычніка|лістапада|снежня\n" +
+        "days-wide нядзеля|панядзелак|аўторак|серада|чацвер|пятніца|субота" +
+        "\n" +
+        "months-short сту|лют|сак|кра|мая|чэр|ліп|жні|вер|кас|ліс|сне\n" +
+        "days-short нд|пн|аў|ср|чц|пт|сб\n" +
+        "own-months-wide студзень|люты|сакавік|красавік|май|чэрвень|ліпень|" +
+        "жнівень|верасень|кастрычнік|лістапад|снежань\n" +
+        "own-days-wide нядзеля|панядзелак|аўторак|серада|чацвер|пятніца|суб" +
+        "ота\n" +
+        "own-months-short сту|лют|сак|кра|май|чэр|ліп|жні|вер|кас|ліс|сне\n" +
+        "own-days-short нд|пн|аў|ср|чц|пт|сб\n" +
+        "halves AM|PM\n" +
+        "era н.э.\n" +
+        "dates EEEE, d MMMM y^n'г'.|d MMMM y^n'г'.|d MMM y^n'г'.|d.MM.yy\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'у' {0}|{1} 'у' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=цяпер\n" +
+        "next-second one=праз {0} секунду|few=праз {0} секунды|many=праз {0" +
+        "} секунд|other=праз {0} секунды\n" +
+        "past-second one={0} секунду таму|few={0} секунды таму|many={0} сек" +
+        "унд таму|other={0} секунды таму\n" +
+        "near-minute 0=у гэту хвіліну\n" +
+        "next-minute one=праз {0} хвіліну|few=праз {0} хвіліны|many=праз {0" +
+        "} хвілін|other=праз {0} хвіліны\n" +
+        "past-minute one={0} хвіліну таму|few={0} хвіліны таму|many={0} хві" +
+        "лін таму|other={0} хвіліны таму\n" +
+        "near-hour 0=у гэту гадзіну\n" +
+        "next-hour one=праз {0} гадзіну|few=праз {0} гадзіны|many=праз {0} " +
+        "гадзін|other=праз {0} гадзіны\n" +
+        "past-hour one={0} гадзіну таму|few={0} гадзіны таму|many={0} гадзі" +
+        "н таму|other={0} гадзіны таму\n" +
+        "near-day -2=пазаўчора|-1=учора|0=сёння|1=заўтра|2=паслязаўтра\n" +
+        "next-day one=праз {0} дзень|few=праз {0} дні|many=праз {0} дзён|ot" +
+        "her=праз {0} дня\n" +
+        "past-day one={0} дзень таму|few={0} дні таму|many={0} дзён таму|ot" +
+        "her={0} дня таму\n" +
+        "near-week -1=на мінулым тыдні|0=на гэтым тыдні|1=на наступным тыдн" +
+        "і\n" +
+        "next-week one=праз {0} тыдзень|few=праз {0} тыдні|many=праз {0} ты" +
+        "дняў|other=праз {0} тыдня\n" +
+        "past-week one={0} тыдзень таму|few={0} тыдні таму|many={0} тыдняў " +
+        "таму|other={0} тыдня таму\n" +
+        "near-month -1=у мінулым месяцы|0=у гэтым месяцы|1=у наступным меся" +
+        "цы\n" +
+        "next-month one=праз {0} месяц|few=праз {0} месяцы|many=праз {0} ме" +
+        "сяцаў|other=праз {0} месяца\n" +
+        "past-month one={0} месяц таму|few={0} месяцы таму|many={0} месяцаў" +
+        " таму|other={0} месяца таму\n" +
+        "near-quarter -1=у мінулым квартале|0=у гэтым квартале|1=у наступны" +
+        "м квартале\n" +
+        "next-quarter one=праз {0} квартал|few=праз {0} кварталы|many=праз " +
+        "{0} кварталаў|other=праз {0} квартала\n" +
+        "past-quarter one={0} квартал таму|few={0} кварталы таму|many={0} к" +
+        "варталаў таму|other={0} квартала таму\n" +
+        "near-year -1=летась|0=сёлета|1=у наступным годзе\n" +
+        "next-year one=праз {0} год|few=праз {0} гады|many=праз {0} гадоў|o" +
+        "ther=праз {0} года\n" +
+        "past-year one={0} год таму|few={0} гады таму|many={0} гадоў таму|o" +
+        "ther={0} года таму\n" +
+        "and {0} і {1}|{0}, {1}|{0}, {1}|{0} і {1}\n" +
+        "or {0} ці {1}|{0}, {1}|{0}, {1}|{0} ці {1}\n" +
+        "[be-tarask be\n"
+}
+
+// Holds bg.
+fn language8() String {
+    "[bg \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 2\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$BGN лв.\n" +
+        "$EUR €\n" +
+        "$USD щ.д.\n" +
+        "$XAF FCFA\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide януари|февруари|март|април|май|юни|юли|август|септемвр" +
+        "и|октомври|ноември|декември\n" +
+        "days-wide неделя|понеделник|вторник|сряда|четвъртък|петък|събота\n" +
+        "months-short яну|фев|март|апр|май|юни|юли|авг|сеп|окт|ное|дек\n" +
+        "days-short нд|пн|вт|ср|чт|пт|сб\n" +
+        "own-months-wide януари|февруари|март|април|май|юни|юли|август|септ" +
+        "ември|октомври|ноември|декември\n" +
+        "own-days-wide неделя|понеделник|вторник|сряда|четвъртък|петък|събо" +
+        "та\n" +
+        "own-months-short яну|фев|март|апр|май|юни|юли|авг|сеп|окт|ное|дек" +
+        "\n" +
+        "own-days-short нд|пн|вт|ср|чт|пт|сб\n" +
+        "halves am|pm\n" +
+        "era сл.Хр.\n" +
+        "dates EEEE, d MMMM y^n'г'.|d MMMM y^n'г'.|d.MM.y^n'г'.|d.MM.yy^n'г" +
+        "'.\n" +
+        "times H:mm:ss|H:mm\n" +
+        "both {1} 'в' {0}|{1} 'в' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=сега\n" +
+        "next-second one=след {0} секунда|other=след {0} секунди\n" +
+        "past-second one=преди {0} секунда|other=преди {0} секунди\n" +
+        "near-minute 0=в тази минута\n" +
+        "next-minute one=след {0} минута|other=след {0} минути\n" +
+        "past-minute one=преди {0} минута|other=преди {0} минути\n" +
+        "near-hour 0=в този час\n" +
+        "next-hour one=след {0} час|other=след {0} часа\n" +
+        "past-hour one=преди {0} час|other=преди {0} часа\n" +
+        "near-day -2=онзи ден|-1=вчера|0=днес|1=утре|2=вдругиден\n" +
+        "next-day one=след {0} ден|other=след {0} дни\n" +
+        "past-day one=преди {0} ден|other=преди {0} дни\n" +
+        "near-week -1=предходната седмица|0=тази седмица|1=следващата седми" +
+        "ца\n" +
+        "next-week one=след {0} седмица|other=след {0} седмици\n" +
+        "past-week one=преди {0} седмица|other=преди {0} седмици\n" +
+        "near-month -1=предходен месец|0=този месец|1=следващ месец\n" +
+        "next-month one=след {0} месец|other=след {0} месеца\n" +
+        "past-month one=преди {0} месец|other=преди {0} месеца\n" +
+        "near-quarter -1=предходно тримесечие|0=това тримесечие|1=следващо " +
+        "тримесечие\n" +
+        "next-quarter one=след {0} тримесечие|other=след {0} тримесечия\n" +
+        "past-quarter one=преди {0} тримесечие|other=преди {0} тримесечия\n" +
+        "near-year -1=миналата година|0=тази година|1=следващата година\n" +
+        "next-year one=след {0} година|other=след {0} години\n" +
+        "past-year one=преди {0} година|other=преди {0} години\n" +
+        "and {0} и {1}|{0}, {1}|{0}, {1}|{0} и {1}\n" +
+        "or {0} или {1}|{0}, {1}|{0}, {1}|{0} или {1}\n"
+}
+
+// Holds blo.
+fn language9() String {
+    "[blo \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent %^s#,#0;%^s-#,#0\n" +
+        "money ¤^s#,##0.00;¤^s-#,##0.00\n" +
+        "code ¤^s#,##0.00;¤^s-#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide ɩjikawǝrka kaŋɔrɔ|ɩjikpaka kaŋɔrɔ|arɛ́cika kaŋɔrɔ|njɩb" +
+        "ɔ nɖʊka kaŋɔrɔ|acafʊnɖuka kaŋɔrɔ|anɔɔɖuka kaŋɔrɔ|alàlaka kaŋɔrɔ|ɩj" +
+        "ikǝuka kaŋɔrɔ|abofʊmka kaŋɔrɔ|ɩjicimka kaŋɔrɔ|acapomka kaŋɔrɔ|anɔɔ" +
+        "bʊnka kaŋɔrɔ\n" +
+        "days-wide alahaɖɩ|aɖɩtɛnɛɛ|atalaata|alaarba|alaamɩshɩ|arɩsǝma|asii" +
+        "bi\n" +
+        "months-short kaw|kpa|ci|ɖʊ|ɖu5|ɖu6|la|kǝu|fʊm|cim|pom|bʊn\n" +
+        "days-short alah|aɖɩt|atal|alar|alam|arɩs|asib\n" +
+        "own-months-wide ɩjikawǝrka kaŋɔrɔ|ɩjikpaka kaŋɔrɔ|arɛ́cika kaŋɔrɔ|" +
+        "njɩbɔ nɖʊka kaŋɔrɔ|acafʊnɖuka kaŋɔrɔ|anɔɔɖuka kaŋɔrɔ|alàlaka kaŋɔr" +
+        "ɔ|ɩjikǝuka kaŋɔrɔ|abofʊmka kaŋɔrɔ|ɩjicimka kaŋɔrɔ|acapomka kaŋɔrɔ|" +
+        "anɔɔbʊnka kaŋɔrɔ\n" +
+        "own-days-wide alahaɖɩ|aɖɩtɛnɛɛ|atalaata|alaarba|alaamɩshɩ|arɩsǝma|" +
+        "asiibi\n" +
+        "own-months-short kaw|kpa|ci|ɖʊ|ɖu5|ɖu6|la|kǝu|fʊm|cim|pom|bʊn\n" +
+        "own-days-short alah|aɖɩt|atal|alar|alam|arɩs|asib\n" +
+        "halves 1ka|2ja\n" +
+        "era AƖAK\n" +
+        "dates EEEE, MMMM d/y|y MMMM d|MMM d/y|M/d/y\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=nnyǝmǝ\n" +
+        "next-second other=+{0} s\n" +
+        "past-second other=-{0} s\n" +
+        "near-minute 0=gʊnaŋa ŋgʊɖe\n" +
+        "next-minute other=+{0} min\n" +
+        "past-minute other=-{0} min\n" +
+        "near-hour 0=gakɔŋkɔŋɔ̀ ŋgaɖe\n" +
+        "next-hour other=+{0} h\n" +
+        "past-hour other=-{0} h\n" +
+        "near-day -1=galaɩ|0=ʊrɔŋ|1=gacǝŋ\n" +
+        "next-day other=+{0} d\n" +
+        "past-day other=-{0} d\n" +
+        "near-week -1=bɔkɔɩ aboŋoka|0=bɔkɔɩ nnɖe|1=bɔkɔɩ afɔlɩ\n" +
+        "next-week other=+{0} w\n" +
+        "past-week other=-{0} w\n" +
+        "near-month -1=aŋɔrɔ aboŋoka|0=aŋɔrɔ nnɖe|1=aŋɔrɔ afɔlɩ\n" +
+        "next-month other=+{0} m\n" +
+        "past-month other=-{0} m\n" +
+        "near-quarter -1=ɩŋɔrɩriu ɩboŋoka|0=ɩŋɔrɩriu nnɖe|1=ɩŋɔrɩriu ɩfɔlɩ" +
+        "\n" +
+        "next-quarter other=+{0} Q\n" +
+        "past-quarter other=-{0} Q\n" +
+        "near-year -1=gaja gaboŋoka|0=gaja ŋgaɖe|1=gaja gafɔlɩ\n" +
+        "next-year other=+{0} y\n" +
+        "past-year other=-{0} y\n" +
+        "and {0} na {1}|{0}, {1}|{0}, {1}|{0} na {1}\n" +
+        "or {0} koo {1}|{0}, {1}|{0}, {1}|{0} koo {1}\n"
+}
+
+// Holds bn.
+fn language10() String {
+    "[bn \n" +
+        "digits ০১২৩৪৫৬৭৮৯\n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##,##0.###\n" +
+        "percent #,##0%\n" +
+        "money #,##,##0.00¤\n" +
+        "code #,##,##0.00^s¤\n" +
+        "$AUD A$\n" +
+        "$BDT ৳\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|" +
+        "সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর\n" +
+        "days-wide রবিবার|সোমবার|মঙ্গলবার|বুধবার|বৃহস্পতিবার|শুক্রবার|শনিবা" +
+        "র\n" +
+        "months-short জানু|ফেব|মার্চ|এপ্রি|মে|জুন|জুল|আগ|সেপ|অক্টো|নভে|ডিসে" +
+        "\n" +
+        "days-short রবি|সোম|মঙ্গল|বুধ|বৃহস্পতি|শুক্র|শনি\n" +
+        "own-months-wide জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগ" +
+        "স্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর\n" +
+        "own-days-wide রবিবার|সোমবার|মঙ্গলবার|বুধবার|বৃহস্পতিবার|শুক্রবার|শ" +
+        "নিবার\n" +
+        "own-months-short জানু|ফেব|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্ট|অক্" +
+        "টো|নভেম্বর|ডিসে\n" +
+        "own-days-short রবি|সোম|মঙ্গল|বুধ|বৃহস্পতি|শুক্র|শনি\n" +
+        "halves AM|PM\n" +
+        "era খৃষ্টাব্দ\n" +
+        "dates EEEE, d MMMM, y|d MMMM, y|d MMM, y|d/M/yy\n" +
+        "times h:mm:ss a|h:mm a\n" +
+        "both {1} এ {0}|{1} এ {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=এখন\n" +
+        "next-second one={0} সেকেন্ডে|other={0} সেকেন্ডে\n" +
+        "past-second one={0} সেকেন্ড আগে|other={0} সেকেন্ড পূর্বে\n" +
+        "near-minute 0=এই মিনিট\n" +
+        "next-minute one={0} মিনিটে|other={0} মিনিটে\n" +
+        "past-minute one={0} মিনিট আগে|other={0} মিনিট আগে\n" +
+        "near-hour 0=এই ঘণ্টায়\n" +
+        "next-hour one={0} ঘণ্টায়|other={0} ঘণ্টায়\n" +
+        "past-hour one={0} ঘণ্টা আগে|other={0} ঘণ্টা আগে\n" +
+        "near-day -2=গত পরশু|-1=গতকাল|0=আজ|1=আগামীকাল|2=আগামী পরশু\n" +
+        "next-day one={0} দিনের মধ্যে|other={0} দিনের মধ্যে\n" +
+        "past-day one={0} দিন আগে|other={0} দিন আগে\n" +
+        "near-week -1=গত সপ্তাহ|0=এই সপ্তাহ|1=পরের সপ্তাহ\n" +
+        "next-week one={0} সপ্তাহে|other={0} সপ্তাহে\n" +
+        "past-week one={0} সপ্তাহ আগে|other={0} সপ্তাহ আগে\n" +
+        "near-month -1=গত মাস|0=এই মাস|1=পরের মাস\n" +
+        "next-month one={0} মাসে|other={0} মাসে\n" +
+        "past-month one={0} মাস আগে|other={0} মাস আগে\n" +
+        "near-quarter -1=গত ত্রৈমাসিক|0=এই ত্রৈমাসিক|1=পরের ত্রৈমাসিক\n" +
+        "next-quarter one={0} ত্রৈমাসিকে|other={0} ত্রৈমাসিকে\n" +
+        "past-quarter one={0} ত্রৈমাসিক আগে|other={0} ত্রৈমাসিক আগে\n" +
+        "near-year -1=গত বছর|0=এই বছর|1=পরের বছর\n" +
+        "next-year one={0} বছরে|other={0} বছরে\n" +
+        "past-year one={0} বছর পূর্বে|other={0} বছর পূর্বে\n" +
+        "and {0} এবং {1}|{0}, {1}|{0}, {1}|{0} এবং {1}\n" +
+        "or {0} বা {1}|{0}, {1}|{0}, {1}|{0}, বা {1}\n" +
+        "[bn-IN bn\n" +
+        "money ¤#,##,##0.00\n" +
+        "code ¤^s#,##,##0.00\n" +
+        "$USD $\n" +
+        "months-short জানু|ফেব|মার্চ|এপ্রি|মে|জুন|জুল|আগ|সেপ্টেঃ|অক্টোঃ|নভেঃ" +
+        "|ডিসেঃ\n" +
+        "own-months-short জানু|ফেব|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেঃ|" +
+        "অক্টোঃ|নভেঃ|ডিসেঃ\n" +
+        "era খ্রিঃ\n"
+}
+
+// Holds br.
+fn language11() String {
+    "[br \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD $A\n" +
+        "$CAD $CA\n" +
+        "$EUR €\n" +
+        "$GBP £ RU\n" +
+        "$HKD $ HK\n" +
+        "$INR ₹\n" +
+        "$MXN MX$\n" +
+        "$NZD $ ZN\n" +
+        "$USD $ SU\n" +
+        "$XAF FCFA\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "months-wide Genver|Cʼhwevrer|Meurzh|Ebrel|Mae|Mezheven|Gouere|Eost" +
+        "|Gwengolo|Here|Du|Kerzu\n" +
+        "days-wide Sul|Lun|Meurzh|Mercʼher|Yaou|Gwener|Sadorn\n" +
+        "months-short Gen.|Cʼhwe.|Meur.|Ebr.|Mae|Mezh.|Goue.|Eost|Gwen.|Her" +
+        "e|Du|Kzu.\n" +
+        "days-short Sul|Lun|Meu.|Mer.|Yaou|Gwe.|Sad.\n" +
+        "own-months-wide Genver|Cʼhwevrer|Meurzh|Ebrel|Mae|Mezheven|Gouere|" +
+        "Eost|Gwengolo|Here|Du|Kerzu\n" +
+        "own-days-wide Sul|Lun|Meurzh|Mercʼher|Yaou|Gwener|Sadorn\n" +
+        "own-months-short Gen.|Cʼhwe.|Meur.|Ebr.|Mae|Mezh.|Goue.|Eost|Gwen." +
+        "|Here|Du|Kzu.\n" +
+        "own-days-short Sul|Lun|Meu.|Mer.|Yaou|Gwe.|Sad.\n" +
+        "halves A.M.|G.M.\n" +
+        "era goude J.K.\n" +
+        "dates EEEE d MMMM y|d MMMM y|d MMM y|dd/MM/y\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'da' {0}|{1} 'da' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=bremañ\n" +
+        "next-second one=a-benn {0} eilenn|two=a-benn {0} eilenn|few=a-benn" +
+        " {0} eilenn|many=a-benn {0} a eilennoù|other=a-benn {0} eilenn\n" +
+        "past-second one={0} eilenn zo|two={0} eilenn zo|few={0} eilenn zo|" +
+        "many={0} eilenn zo|other={0} eilenn zo\n" +
+        "near-minute 0=ar munut-mañ\n" +
+        "next-minute one=a-benn {0} munut|two=a-benn {0} vunut|few=a-benn {" +
+        "0} munut|many=a-benn {0} a vunutoù|other=a-benn {0} munut\n" +
+        "past-minute one={0} munut zo|two={0} vunut zo|few={0} munut zo|man" +
+        "y={0} a vunutoù zo|other={0} munut zo\n" +
+        "near-hour 0=dʼan eur-mañ\n" +
+        "next-hour one=a-benn {0} eur|two=a-benn {0} eur|few=a-benn {0} eur" +
+        "|many=a-benn {0} a eurioù|other=a-benn {0} eur\n" +
+        "past-hour one={0} eur zo|two={0} eur zo|few={0} eur zo|many={0} a " +
+        "eurioù zo|other={0} eur zo\n" +
+        "near-day -2=dercʼhent-decʼh|-1=decʼh|0=hiziv|1=warcʼhoazh\n" +
+        "next-day one=a-benn {0} deiz|two=a-benn {0} zeiz|few=a-benn {0} de" +
+        "iz|many=a-benn {0} a zeizioù|other=a-benn {0} deiz\n" +
+        "past-day one={0} deiz zo|two={0} zeiz zo|few={0} deiz zo|many={0} " +
+        "a zeizioù zo|other={0} deiz zo\n" +
+        "near-week -1=ar sizhun diaraok|0=ar sizhun-mañ|1=ar sizhun a zeu\n" +
+        "next-week one=a-benn {0} sizhun|two=a-benn {0} sizhun|few=a-benn {" +
+        "0} sizhun|many=a-benn {0} a sizhunioù|other=a-benn {0} sizhun\n" +
+        "past-week one={0} sizhun zo|two={0} sizhun zo|few={0} sizhun zo|ma" +
+        "ny={0} a sizhunioù zo|other={0} sizhun zo\n" +
+        "near-month -1=ar miz diaraok|0=ar miz-mañ|1=ar miz a zeu\n" +
+        "next-month one=a-benn {0} miz|two=a-benn {0} viz|few=a-benn {0} mi" +
+        "z|many=a-benn {0} a vizioù|other=a-benn {0} miz\n" +
+        "past-month one={0} miz zo|two={0} viz zo|few={0} miz zo|many={0} a" +
+        " vizioù zo|other={0} miz zo\n" +
+        "near-quarter -1=an trimiziad diaraok|0=an trimiziad-mañ|1=an trimi" +
+        "ziad a zeu\n" +
+        "next-quarter one=a-benn {0} trimiziad|two=a-benn {0} drimiziad|few" +
+        "=a-benn {0} zrimiziad|many=a-benn {0} a drimiziadoù|other=a-benn {" +
+        "0} trimiziad\n" +
+        "past-quarter one={0} trimiziad zo|two={0} drimiziad zo|few={0} zri" +
+        "miziad zo|many={0} a zrimiziadoù zo|other={0} trimiziad zo\n" +
+        "near-year -1=warlene|0=hevlene|1=ar bloaz a zeu\n" +
+        "next-year one=a-benn {0} bloaz|two=a-benn {0} vloaz|few=a-benn {0}" +
+        " bloaz|many=a-benn {0} a vloazioù|other=a-benn {0} vloaz\n" +
+        "past-year one={0} bloaz zo|two={0} vloaz zo|few={0} bloaz zo|many=" +
+        "{0} a vloazioù zo|other={0} vloaz zo\n" +
+        "and {0} ha {1}|{0}, {1}|{0}, {1}|{0} ha {1}\n" +
+        "or {0} pe {1}|{0}, {1}|{0}, {1}|{0} pe {1}\n"
+}
+
+// Holds bs.
+fn language12() String {
+    "[bs \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$BAM KM\n" +
+        "$EUR €\n" +
+        "$HRK kn\n" +
+        "$INR ₹\n" +
+        "$JPY ¥\n" +
+        "$KRW ₩\n" +
+        "$RSD din.\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XXX ¤\n" +
+        "months-wide januar|februar|mart|april|maj|juni|juli|august|septemb" +
+        "ar|oktobar|novembar|decembar\n" +
+        "days-wide nedjelja|ponedjeljak|utorak|srijeda|četvrtak|petak|subot" +
+        "a\n" +
+        "months-short jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec\n" +
+        "days-short ned|pon|uto|sri|čet|pet|sub\n" +
+        "own-months-wide januar|februar|mart|april|maj|juni|juli|august|sep" +
+        "tembar|oktobar|novembar|decembar\n" +
+        "own-days-wide nedjelja|ponedjeljak|utorak|srijeda|četvrtak|petak|s" +
+        "ubota\n" +
+        "own-months-short jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec\n" +
+        "own-days-short ned|pon|uto|sri|čet|pet|sub\n" +
+        "halves a.^nm.|p.^nm.\n" +
+        "era n. e.\n" +
+        "dates EEEE, d. MMMM y.|d. MMMM y.|d. MMM y.|d. M. y.\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'u' {0}|{1} 'u' {0}|{1} 'u' {0}|{1} 'u' {0}\n" +
+        "near-second 0=sada\n" +
+        "next-second one=za {0} sekundu|few=za {0} sekunde|other=za {0} sek" +
+        "undi\n" +
+        "past-second one=prije {0} sekundu|few=prije {0} sekunde|other=prij" +
+        "e {0} sekundi\n" +
+        "near-minute 0=ova minuta\n" +
+        "next-minute one=za {0} minutu|few=za {0} minute|other=za {0} minut" +
+        "a\n" +
+        "past-minute one=prije {0} minutu|few=prije {0} minute|other=prije " +
+        "{0} minuta\n" +
+        "near-hour 0=ovaj sat\n" +
+        "next-hour one=za {0} sat|few=za {0} sata|other=za {0} sati\n" +
+        "past-hour one=prije {0} sat|few=prije {0} sata|other=prije {0} sat" +
+        "i\n" +
+        "near-day -2=prekjučer|-1=jučer|0=danas|1=sutra|2=prekosutra\n" +
+        "next-day one=za {0} dan|few=za {0} dana|other=za {0} dana\n" +
+        "past-day one=prije {0} dan|few=prije {0} dana|other=prije {0} dana" +
+        "\n" +
+        "near-week -1=prošle sedmice|0=ove sedmice|1=sljedeće sedmice\n" +
+        "next-week one=za {0} sedmicu|few=za {0} sedmice|other=za {0} sedmi" +
+        "ca\n" +
+        "past-week one=prije {0} sedmicu|few=prije {0} sedmice|other=prije " +
+        "{0} sedmica\n" +
+        "near-month -1=prošli mjesec|0=ovaj mjesec|1=sljedeći mjesec\n" +
+        "next-month one=za {0} mjesec|few=za {0} mjeseca|other=za {0} mjese" +
+        "ci\n" +
+        "past-month one=prije {0} mjesec|few=prije {0} mjeseca|other=prije " +
+        "{0} mjeseci\n" +
+        "near-quarter -1=posljednji kvartal|0=ovaj kvartal|1=sljedeći kvart" +
+        "al\n" +
+        "next-quarter one=za {0} kvartal|few=za {0} kvartala|other=za {0} k" +
+        "vartala\n" +
+        "past-quarter one=prije {0} kvartala|few=prije {0} kvartala|other=p" +
+        "rije {0} kvartala\n" +
+        "near-year -1=prošle godine|0=ove godine|1=sljedeće godine\n" +
+        "next-year one=za {0} godinu|few=za {0} godine|other=za {0} godina" +
+        "\n" +
+        "past-year one=prije {0} godinu|few=prije {0} godine|other=prije {0" +
+        "} godina\n" +
+        "and {0} i {1}|{0}, {1}|{0}, {1}|{0} i {1}\n" +
+        "or {0} ili {1}|{0}, {1}|{0}, {1}|{0} ili {1}\n" +
+        "[bs-Latn bs\n"
+}
+
+// Holds ca.
+fn language13() String {
+    "[ca \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD AU$\n" +
+        "$ESP ₧\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY ¥\n" +
+        "$KRW ₩\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "months-wide de gener|de febrer|de març|d’abril|de maig|de juny|de " +
+        "juliol|d’agost|de setembre|d’octubre|de novembre|de desembre\n" +
+        "days-wide diumenge|dilluns|dimarts|dimecres|dijous|divendres|dissa" +
+        "bte\n" +
+        "months-short de gen.|de febr.|de març|d’abr.|de maig|de juny|de ju" +
+        "l.|d’ag.|de set.|d’oct.|de nov.|de des.\n" +
+        "days-short dg.|dl.|dt.|dc.|dj.|dv.|ds.\n" +
+        "own-months-wide gener|febrer|març|abril|maig|juny|juliol|agost|set" +
+        "embre|octubre|novembre|desembre\n" +
+        "own-days-wide diumenge|dilluns|dimarts|dimecres|dijous|divendres|d" +
+        "issabte\n" +
+        "own-months-short gen.|febr.|març|abr.|maig|juny|jul.|ag.|set.|oct." +
+        "|nov.|des.\n" +
+        "own-days-short dg.|dl.|dt.|dc.|dj.|dv.|ds.\n" +
+        "halves a.^nm.|p.^nm.\n" +
+        "era dC\n" +
+        "dates EEEE, d MMMM 'del' y|d MMMM 'del' y|d MMM y|d/M/yy\n" +
+        "times H:mm:ss|H:mm\n" +
+        "both {1}, 'a' 'les' {0}|{1}, 'a' 'les' {0}|{1}, {0}|{1} {0}\n" +
+        "near-second 0=ara\n" +
+        "next-second one=d’aquí a {0} segon|other=d’aquí a {0} segons\n" +
+        "past-second one=fa {0} segon|other=fa {0} segons\n" +
+        "near-minute 0=aquest minut\n" +
+        "next-minute one=d’aquí a {0} minut|other=d’aquí a {0} minuts\n" +
+        "past-minute one=fa {0} minut|other=fa {0} minuts\n" +
+        "near-hour 0=aquesta hora\n" +
+        "next-hour one=d’aquí a {0} hora|other=d’aquí a {0} hores\n" +
+        "past-hour one=fa {0} hora|other=fa {0} hores\n" +
+        "near-day -2=abans-d’ahir|-1=ahir|0=avui|1=demà|2=demà passat\n" +
+        "next-day one=d’aquí a {0} dia|other=d’aquí a {0} dies\n" +
+        "past-day one=fa {0} dia|other=fa {0} dies\n" +
+        "near-week -1=la setmana passada|0=aquesta setmana|1=la setmana que" +
+        " ve\n" +
+        "next-week one=d’aquí a {0} setmana|other=d’aquí a {0} setmanes\n" +
+        "past-week one=fa {0} setmana|other=fa {0} setmanes\n" +
+        "near-month -1=el mes passat|0=aquest mes|1=el mes que ve\n" +
+        "next-month one=d’aquí a {0} mes|other=d’aquí a {0} mesos\n" +
+        "past-month one=fa {0} mes|other=fa {0} mesos\n" +
+        "near-quarter -1=el trimestre passat|0=aquest trimestre|1=el trimes" +
+        "tre que ve\n" +
+        "next-quarter one=d’aquí a {0} trimestre|other=d’aquí a {0} trimest" +
+        "res\n" +
+        "past-quarter one=fa {0} trimestre|other=fa {0} trimestres\n" +
+        "near-year -1=l’any passat|0=enguany|1=l’any que ve\n" +
+        "next-year one=d’aquí a {0} any|other=d’aquí a {0} anys\n" +
+        "past-year one=fa {0} any|other=fa {0} anys\n" +
+        "and {0} i {1}|{0}, {1}|{0}, {1}|{0} i {1}\n" +
+        "or {0} o {1}|{0}, {1}|{0}, {1}|{0} o {1}\n" +
+        "[ca-AD ca\n" +
+        "[ca-ES-valencia ca\n" +
+        "[ca-FR ca\n" +
+        "$FRF F\n" +
+        "[ca-IT ca\n"
+}
+
+// Holds ceb.
+fn language14() String {
+    "[ceb \n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$TWD NT$\n" +
+        "$USD US $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide Enero|Pebrero|Marso|Abril|Mayo|Hunyo|Hulyo|Agosto|Sept" +
+        "iyembre|Oktubre|Nobyembre|Disyembre\n" +
+        "days-wide Domingo|Lunes|Martes|Miyerkules|Huwebes|Biyernes|Sabado" +
+        "\n" +
+        "months-short Ene|Peb|Mar|Abr|May|Hun|Hul|Ago|Sep|Okt|Nob|Dis\n" +
+        "days-short Dom|Lun|Mar|Miy|Huw|Biy|Sab\n" +
+        "own-months-wide Enero|Pebrero|Marso|Abril|Mayo|Hunyo|Hulyo|Agosto|" +
+        "Septiyembre|Oktubre|Nobyembre|Disyembre\n" +
+        "own-days-wide Domingo|Lunes|Martes|Miyerkules|Huwebes|Biyernes|Sab" +
+        "ado\n" +
+        "own-months-short Ene|Peb|Mar|Abr|May|Hun|Hul|Ago|Sep|Okt|Nob|Dis\n" +
+        "own-days-short Dom|Lun|Mar|Miy|Huw|Biy|Sab\n" +
+        "halves AM|PM\n" +
+        "era AD\n" +
+        "dates EEEE, MMMM d, y|MMMM d, y|MMM d, y|M/d/yy\n" +
+        "times h:mm:ss^na|h:mm^na\n" +
+        "both {1} 'sa' {0}|{1} 'sa' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=now\n" +
+        "next-second other=+{0} s\n" +
+        "past-second other=-{0} s\n" +
+        "near-minute 0=this minute\n" +
+        "next-minute other=+{0} min\n" +
+        "past-minute other=-{0} min\n" +
+        "near-hour 0=this hour\n" +
+        "next-hour other=+{0} h\n" +
+        "past-hour other=-{0} h\n" +
+        "near-day -1=gahapon|0=karong adlawa|1=ugma\n" +
+        "next-day other=+{0} d\n" +
+        "past-day other=-{0} d\n" +
+        "near-week -1=miaging semana|0=karong semanaha|1=sunod nga semana\n" +
+        "next-week other=+{0} w\n" +
+        "past-week other=-{0} w\n" +
+        "near-month -1=miaging buwan|0=karong buwana|1=sunod nga buwan\n" +
+        "next-month other=+{0} m\n" +
+        "past-month other=-{0} m\n" +
+        "near-quarter -1=last quarter|0=this quarter|1=next quarter\n" +
+        "next-quarter other=+{0} Q\n" +
+        "past-quarter other=-{0} Q\n" +
+        "near-year -1=miaging tuig|0=karong tuiga|1=sunod nga tuig\n" +
+        "next-year other=+{0} y\n" +
+        "past-year other=-{0} y\n" +
+        "and {0} ug {1}|{0}, {1}|{0}, {1}|{0}, ug {1}\n" +
+        "or {0} o {1}|{0}, {1}|{0}, {1}|{0}, o {1}\n"
+}
+
+// Holds chr.
+fn language15() String {
+    "[chr \n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide ᎤᏃᎸᏔᏅ|ᎧᎦᎵ|ᎠᏅᏱ|ᎧᏬᏂ|ᎠᏂᏍᎬᏘ|ᏕᎭᎷᏱ|ᎫᏰᏉᏂ|ᎦᎶᏂ|ᏚᎵᏍᏗ|ᏚᏂᏅᏗ|ᏅᏓᏕᏆ|Ꭵ" +
+        "ᏍᎩᏱ\n" +
+        "days-wide ᎤᎾᏙᏓᏆᏍᎬ|ᎤᎾᏙᏓᏉᏅᎯ|ᏔᎵᏁᎢᎦ|ᏦᎢᏁᎢᎦ|ᏅᎩᏁᎢᎦ|ᏧᎾᎩᎶᏍᏗ|ᎤᎾᏙᏓᏈᏕᎾ\n" +
+        "months-short ᎤᏃ|ᎧᎦ|ᎠᏅ|ᎧᏬ|ᎠᏂ|ᏕᎭ|ᎫᏰ|ᎦᎶ|ᏚᎵ|ᏚᏂ|ᏅᏓ|ᎥᏍ\n" +
+        "days-short ᏆᏍᎬ|ᏉᏅᎯ|ᏔᎵᏁ|ᏦᎢᏁ|ᏅᎩᏁ|ᏧᎾᎩ|ᏈᏕᎾ\n" +
+        "own-months-wide ᎤᏃᎸᏔᏅ|ᎧᎦᎵ|ᎠᏅᏱ|ᎧᏬᏂ|ᎠᏂᏍᎬᏘ|ᏕᎭᎷᏱ|ᎫᏰᏉᏂ|ᎦᎶᏂ|ᏚᎵᏍᏗ|ᏚᏂᏅᏗ|ᏅᏓ" +
+        "ᏕᏆ|ᎥᏍᎩᏱ\n" +
+        "own-days-wide ᎤᎾᏙᏓᏆᏍᎬ|ᎤᎾᏙᏓᏉᏅᎯ|ᏔᎵᏁᎢᎦ|ᏦᎢᏁᎢᎦ|ᏅᎩᏁᎢᎦ|ᏧᎾᎩᎶᏍᏗ|ᎤᎾᏙᏓᏈᏕᎾ\n" +
+        "own-months-short ᎤᏃ|ᎧᎦ|ᎠᏅ|ᎧᏬ|ᎠᏂ|ᏕᎭ|ᎫᏰ|ᎦᎶ|ᏚᎵ|ᏚᏂ|ᏅᏓ|ᎥᏍ\n" +
+        "own-days-short ᏆᏍᎬ|ᏉᏅᎯ|ᏔᎵᏁ|ᏦᎢᏁ|ᏅᎩᏁ|ᏧᎾᎩ|ᏈᏕᎾ\n" +
+        "halves ᏌᎾᎴ|ᏒᎯᏱᎢ\n" +
+        "era AD\n" +
+        "dates EEEE, MMMM d, y|MMMM d, y|MMM d, y|M/d/yy\n" +
+        "times h:mm:ss a|h:mm a\n" +
+        "both {1} ᎤᎾᎢ {0}|{1} ᎤᎾᎢ {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=ᏃᏊ\n" +
+        "next-second one=ᎾᎿ {0} ᎠᏎᏢ|other=ᎾᎿ {0} ᏓᏓᎾᏩᏍᎬ ᏥᎨᏒ\n" +
+        "past-second one={0} ᎠᏎᏢ ᏥᎨᏒ|other={0} ᏓᏓᎾᏩᏍᎬ ᏥᎨᏒ\n" +
+        "near-minute 0=ᎯᎠ ᎢᏯᏔᏬᏍᏔᏅ\n" +
+        "next-minute one=ᎾᎿ {0} ᎢᏯᏔᏬᏍᏔᏅ|other=ᎾᎿ {0} ᎢᏯᏔᏬᏍᏔᏅ\n" +
+        "past-minute one={0} ᎢᏯᏔᏬᏍᏔᏅ ᏥᎨᏒ|other={0} ᎢᏯᏔᏬᏍᏔᏅ ᏥᎨᏒ\n" +
+        "near-hour 0=ᎯᎠ ᏑᏟᎶᏓ\n" +
+        "next-hour one=ᎾᎿ {0} ᏑᏟᎶᏓ|other=ᎾᎿ {0} ᎢᏳᏟᎶᏓ\n" +
+        "past-hour one={0} ᏑᏟᎶᏓ ᏥᎨᏒ|other={0} ᎢᏳᏟᎶᏓ ᏥᎨᏒ\n" +
+        "near-day -1=ᏒᎯ|0=ᎪᎯ ᎢᎦ|1=ᏌᎾᎴᎢ\n" +
+        "next-day one=ᎾᎿ {0} ᎢᎦ|other=ᎾᎿ {0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ\n" +
+        "past-day one={0} ᎢᎦ ᏥᎨᏒ|other={0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ ᏥᎨᏒ\n" +
+        "near-week -1=ᏥᏛᎵᏱᎵᏒᎢ|0=ᎯᎠ ᎠᎵᎵᏌ|1=ᏐᏆᎴᏅᎲ\n" +
+        "next-week one=ᎾᎿ {0} ᏒᎾᏙᏓᏆᏍᏗ|other=ᎾᎿ {0} ᎢᏳᎾᏙᏓᏆᏍᏗ\n" +
+        "past-week one={0} ᏒᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ|other={0} ᎢᏳᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ\n" +
+        "near-month -1=ᎧᎸᎢ ᏥᎨᏒ|0=ᎯᎠ ᎧᎸᎢ|1=ᏔᎵᏁ ᎧᎸᎢ\n" +
+        "next-month one=ᎾᎿ {0} ᎧᎸᎢ|other=ᎾᎿ {0} ᏗᎧᎸᎢ\n" +
+        "past-month one={0} ᎧᎸᎢ ᏥᎨᏒ|other={0} ᏗᎧᎸᎢ ᏥᎨᏒ\n" +
+        "near-quarter -1=ᎩᏄᏙᏗ ᏥᎨᏒ|0=ᎯᎠ ᎩᏄᏙᏗ|1=ᏔᎵᏁ ᎩᏄᏙᏗ\n" +
+        "next-quarter one=ᎾᎿ {0} ᎩᏄᏙᏗ|other=ᎾᎿ {0} ᎩᏄᏙᏗ\n" +
+        "past-quarter one=ᎾᎿ {0} ᎩᏄᏙᏗ ᏥᎨᏒ|other={0} ᎩᏄᏙᏗ ᏥᎨᏒ\n" +
+        "near-year -1=ᎡᏘ ᏥᎨᏒ|0=ᎯᎠ ᏧᏕᏘᏴᏒᏘ|1=ᎡᏘᏴᎢ\n" +
+        "next-year one=ᎾᎿ {0} ᎤᏕᏘᏴᏌᏗᏒᎢ|other=ᎾᎿ {0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ\n" +
+        "past-year one={0} ᎤᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ|other={0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ\n" +
+        "and {0} ᎠᎴ {1}|{0}, {1}|{0}, {1}|{0}, ᎠᎴ {1}\n" +
+        "or {0} ᎠᎴᏱᎩ {1}|{0}, {1}|{0}, {1}|{0}, ᎠᎴᏱᎩ {1}\n"
+}
+
+// Holds cs.
+fn language16() String {
+    "[cs \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD AU$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$CSK Kčs\n" +
+        "$CZK Kč\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XEU ECU\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "months-wide ledna|února|března|dubna|května|června|července|srpna|" +
+        "září|října|listopadu|prosince\n" +
+        "days-wide neděle|pondělí|úterý|středa|čtvrtek|pátek|sobota\n" +
+        "months-short led|úno|bře|dub|kvě|čvn|čvc|srp|zář|říj|lis|pro\n" +
+        "days-short ne|po|út|st|čt|pá|so\n" +
+        "own-months-wide leden|únor|březen|duben|květen|červen|červenec|srp" +
+        "en|září|říjen|listopad|prosinec\n" +
+        "own-days-wide neděle|pondělí|úterý|středa|čtvrtek|pátek|sobota\n" +
+        "own-months-short led|úno|bře|dub|kvě|čvn|čvc|srp|zář|říj|lis|pro\n" +
+        "own-days-short ne|po|út|st|čt|pá|so\n" +
+        "halves dop.|odp.\n" +
+        "era n. l.\n" +
+        "dates EEEE d. MMMM y|d. MMMM y|d. M. y|dd.MM.yy\n" +
+        "times H:mm:ss|H:mm\n" +
+        "both {1} 'v' {0}|{1} 'v' {0}|{1} {0}|{1} {0}\n" +
+        "near-second 0=nyní\n" +
+        "next-second one=za {0} sekundu|few=za {0} sekundy|many=za {0} seku" +
+        "ndy|other=za {0} sekund\n" +
+        "past-second one=před {0} sekundou|few=před {0} sekundami|many=před" +
+        " {0} sekundy|other=před {0} sekundami\n" +
+        "near-minute 0=tuto minutu\n" +
+        "next-minute one=za {0} minutu|few=za {0} minuty|many=za {0} minuty" +
+        "|other=za {0} minut\n" +
+        "past-minute one=před {0} minutou|few=před {0} minutami|many=před {" +
+        "0} minuty|other=před {0} minutami\n" +
+        "near-hour 0=tuto hodinu\n" +
+        "next-hour one=za {0} hodinu|few=za {0} hodiny|many=za {0} hodiny|o" +
+        "ther=za {0} hodin\n" +
+        "past-hour one=před {0} hodinou|few=před {0} hodinami|many=před {0}" +
+        " hodiny|other=před {0} hodinami\n" +
+        "near-day -2=předevčírem|-1=včera|0=dnes|1=zítra|2=pozítří\n" +
+        "next-day one=za {0} den|few=za {0} dny|many=za {0} dne|other=za {0" +
+        "} dní\n" +
+        "past-day one=před {0} dnem|few=před {0} dny|many=před {0} dne|othe" +
+        "r=před {0} dny\n" +
+        "near-week -1=minulý týden|0=tento týden|1=příští týden\n" +
+        "next-week one=za {0} týden|few=za {0} týdny|many=za {0} týdne|othe" +
+        "r=za {0} týdnů\n" +
+        "past-week one=před {0} týdnem|few=před {0} týdny|many=před {0} týd" +
+        "ne|other=před {0} týdny\n" +
+        "near-month -1=minulý měsíc|0=tento měsíc|1=příští měsíc\n" +
+        "next-month one=za {0} měsíc|few=za {0} měsíce|many=za {0} měsíce|o" +
+        "ther=za {0} měsíců\n" +
+        "past-month one=před {0} měsícem|few=před {0} měsíci|many=před {0} " +
+        "měsíce|other=před {0} měsíci\n" +
+        "near-quarter -1=minulé čtvrtletí|0=toto čtvrtletí|1=příští čtvrtle" +
+        "tí\n" +
+        "next-quarter one=za {0} čtvrtletí|few=za {0} čtvrtletí|many=za {0}" +
+        " čtvrtletí|other=za {0} čtvrtletí\n" +
+        "past-quarter one=před {0} čtvrtletím|few=před {0} čtvrtletími|many" +
+        "=před {0} čtvrtletí|other=před {0} čtvrtletími\n" +
+        "near-year -1=minulý rok|0=tento rok|1=příští rok\n" +
+        "next-year one=za {0} rok|few=za {0} roky|many=za {0} roku|other=za" +
+        " {0} let\n" +
+        "past-year one=před {0} rokem|few=před {0} lety|many=před {0} roku|" +
+        "other=před {0} lety\n" +
+        "and {0} a^s{1}|{0}, {1}|{0}, {1}|{0} a^s{1}\n" +
+        "or {0} nebo {1}|{0}, {1}|{0}, {1}|{0} nebo {1}\n"
+}
+
+// Holds cv.
+fn language17() String {
+    "[cv \n" +
+        "signs ,|^s|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|^s\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$RUB ₽\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide кӑрлач|нарӑс|пуш|ака|ҫу|ҫӗртме|утӑ|ҫурла|авӑн|юпа|чӳк|" +
+        "раштав\n" +
+        "days-wide вырсарни кун|тунти кун|ытлари кун|юн кун|кӗҫнерни кун|эр" +
+        "не кун|шӑмат кун\n" +
+        "months-short кӑр.|нар.|пуш|ака|ҫу|ҫӗрт.|утӑ|ҫур.|авӑн|юпа|чӳк|раш." +
+        "\n" +
+        "days-short вр|тн|ыт|юн|кҫ|эр|шм\n" +
+        "own-months-wide кӑрлач|нарӑс|пуш|ака|ҫу|ҫӗртме|утӑ|ҫурла|авӑн|юпа|" +
+        "чӳк|раштав\n" +
+        "own-days-wide вырсарни кун|тунти кун|ытлари кун|юн кун|кӗҫнерни ку" +
+        "н|эрне кун|шӑмат кун\n" +
+        "own-months-short кӑр.|нар.|пуш|ака|ҫу|ҫӗрт.|утӑ|ҫур.|авӑн|юпа|чӳк|" +
+        "раш.\n" +
+        "own-days-short вр|тн|ыт|юн|кҫ|эр|шм\n" +
+        "halves к.^nу.|к.^nх.\n" +
+        "era х.^nс.\n" +
+        "dates y, MMMM, d, EEEE|y, MMMM, d|y, MMM, d|y.MM.dd\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1}, {0}|{1}, {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=халь\n" +
+        "next-second zero={0} ҫеккунтран|one={0} ҫеккунтран|other={0} ҫекку" +
+        "нтран\n" +
+        "past-second zero={0} ҫеккунт каялла|one={0} ҫеккунт каялла|other={" +
+        "0} ҫеккунт каялла\n" +
+        "near-minute 0=ку минутра\n" +
+        "next-minute zero={0} минутран|one={0} минутран|other={0} минутран" +
+        "\n" +
+        "past-minute zero={0} минут каялла|one={0} минут каялла|other={0} м" +
+        "инут каялла\n" +
+        "near-hour 0=ку сехетре\n" +
+        "next-hour zero={0} сехетрен|one={0} сехетрен|other={0} сехетрен\n" +
+        "past-hour zero={0} сехет каялла|one={0} сехет каялла|other={0} сех" +
+        "ет каялла\n" +
+        "near-day -1=ӗнер|0=паян|1=ыран\n" +
+        "next-day zero={0} кунтан|one={0} кунтан|other={0} кунтан\n" +
+        "past-day zero={0} кун каялла|one={0} кун каялла|other={0} кун каял" +
+        "ла\n" +
+        "near-week -1=иртнӗ эрнере|0=ку эрнере|1=ҫитес эрнере\n" +
+        "next-week zero={0} эрнерен|one={0} эрнерен|other={0} эрнерен\n" +
+        "past-week zero={0} эрне каялла|one={0} эрне каялла|other={0} эрне " +
+        "каялла\n" +
+        "near-month -1=иртнӗ уйӑхра|0=ку уйӑхра|1=ҫитес уйӑхра\n" +
+        "next-month zero={0} уйӑхран|one={0} уйӑхран|other={0} уйӑхран\n" +
+        "past-month zero={0} уйӑх каялла|one={0} уйӑх каялла|other={0} уйӑх" +
+        " каялла\n" +
+        "near-quarter -1=иртнӗ чӗрӗкре|0=ку чӗрӗкре|1=ҫитес чӗрӗкре\n" +
+        "next-quarter zero={0} чӗрӗкрен|one={0} чӗрӗкрен|other={0} чӗрӗкрен" +
+        "\n" +
+        "past-quarter zero={0} чӗрӗк каялла|one={0} чӗрӗк каялла|other={0} " +
+        "чӗрӗк каялла\n" +
+        "near-year -1=пӗлтӗр|0=кӑҫал|1=ҫитес ҫулта\n" +
+        "next-year zero={0} ҫултан|one={0} ҫултан|other={0} ҫултан\n" +
+        "past-year zero={0} ҫул каялла|one={0} ҫул каялла|other={0} ҫул кая" +
+        "лла\n" +
+        "and {0} тата {1}|{0}, {1}|{0}, {1}|{0} тата {1}\n" +
+        "or {0} е {1}|{0}, {1}|{0}, {1}|{0} е {1}\n"
+}
+
+// Holds cy.
+fn language18() String {
+    "[cy \n" +
+        "signs .|,|-|+|%\n" +
+        "least 1\n" +
+        "money-signs .|,\n" +
+        "number #,##0.###\n" +
+        "percent #,##0%\n" +
+        "money ¤#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$AUD A$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "months-wide Ionawr|Chwefror|Mawrth|Ebrill|Mai|Mehefin|Gorffennaf|A" +
+        "wst|Medi|Hydref|Tachwedd|Rhagfyr\n" +
+        "days-wide Dydd Sul|Dydd Llun|Dydd Mawrth|Dydd Mercher|Dydd Iau|Dyd" +
+        "d Gwener|Dydd Sadwrn\n" +
+        "months-short Ion|Chwef|Maw|Ebr|Mai|Meh|Gorff|Awst|Medi|Hyd|Tach|Rh" +
+        "ag\n" +
+        "days-short Sul|Llun|Maw|Mer|Iau|Gwen|Sad\n" +
+        "own-months-wide Ionawr|Chwefror|Mawrth|Ebrill|Mai|Mehefin|Gorffenn" +
+        "af|Awst|Medi|Hydref|Tachwedd|Rhagfyr\n" +
+        "own-days-wide Dydd Sul|Dydd Llun|Dydd Mawrth|Dydd Mercher|Dydd Iau" +
+        "|Dydd Gwener|Dydd Sadwrn\n" +
+        "own-months-short Ion|Chw|Maw|Ebr|Mai|Meh|Gor|Awst|Medi|Hyd|Tach|Rh" +
+        "ag\n" +
+        "own-days-short Sul|Llun|Maw|Mer|Iau|Gwe|Sad\n" +
+        "halves AM|PM\n" +
+        "era OC\n" +
+        "dates EEEE, d MMMM y|d MMMM y|d MMM y|dd/MM/yy\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'am' {0}|{1} 'am' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=nawr\n" +
+        "next-second zero=ymhen {0} eiliad|one=ymhen {0} eiliad|two=ymhen {" +
+        "0} eiliad|few=ymhen {0} eiliad|many=ymhen {0} eiliad|other=ymhen {" +
+        "0} eiliad\n" +
+        "past-second zero={0} eiliad yn ôl|one={0} eiliad yn ôl|two={0} eil" +
+        "iad yn ôl|few={0} eiliad yn ôl|many={0} eiliad yn ôl|other={0} eil" +
+        "iad yn ôl\n" +
+        "near-minute 0=y funud hon\n" +
+        "next-minute zero=ymhen {0} munud|one=ymhen {0} munud|two=ymhen {0}" +
+        " munud|few=ymhen {0} munud|many=ymhen {0} munud|other=ymhen {0} mu" +
+        "nud\n" +
+        "past-minute zero={0} munud yn ôl|one={0} munud yn ôl|two={0} munud" +
+        " yn ôl|few={0} munud yn ôl|many={0} munud yn ôl|other={0} munud yn" +
+        " ôl\n" +
+        "near-hour 0=yr awr hon\n" +
+        "next-hour zero=ymhen {0} awr|one=ymhen awr|two=ymhen {0} awr|few=y" +
+        "mhen {0} awr|many=ymhen {0} awr|other=ymhen {0} awr\n" +
+        "past-hour zero={0} awr yn ôl|one={0} awr yn ôl|two={0} awr yn ôl|f" +
+        "ew={0} awr yn ôl|many={0} awr yn ôl|other={0} awr yn ôl\n" +
+        "near-day -2=echdoe|-1=ddoe|0=heddiw|1=yfory|2=drennydd\n" +
+        "next-day zero=ymhen {0} diwrnod|one=ymhen diwrnod|two=ymhen deuddy" +
+        "dd|few=ymhen {0} diwrnod|many=ymhen {0} diwrnod|other=ymhen {0} di" +
+        "wrnod\n" +
+        "past-day zero={0} diwrnod yn ôl|one={0} diwrnod yn ôl|two={0} ddiw" +
+        "rnod yn ôl|few={0} diwrnod yn ôl|many={0} diwrnod yn ôl|other={0} " +
+        "diwrnod yn ôl\n" +
+        "near-week -1=wythnos ddiwethaf|0=yr wythnos hon|1=wythnos nesaf\n" +
+        "next-week zero=ymhen {0} wythnos|one=ymhen wythnos|two=ymhen pythe" +
+        "fnos|few=ymhen {0} wythnos|many=ymhen {0} wythnos|other=ymhen {0} " +
+        "wythnos\n" +
+        "past-week zero={0} wythnos yn ôl|one={0} wythnos yn ôl|two={0} wyt" +
+        "hnos yn ôl|few={0} wythnos yn ôl|many={0} wythnos yn ôl|other={0} " +
+        "wythnos yn ôl\n" +
+        "near-month -1=mis diwethaf|0=y mis hwn|1=mis nesaf\n" +
+        "next-month zero=ymhen {0} mis|one=ymhen mis|two=ymhen deufis|few=y" +
+        "mhen {0} mis|many=ymhen {0} mis|other=ymhen {0} mis\n" +
+        "past-month zero={0} mis yn ôl|one={0} mis yn ôl|two={0} fis yn ôl|" +
+        "few={0} mis yn ôl|many={0} mis yn ôl|other={0} mis yn ôl\n" +
+        "near-quarter -1=chwarter olaf|0=chwarter hwn|1=chwarter nesaf\n" +
+        "next-quarter zero=ymhen {0} chwarter|one=ymhen {0} chwarter|two=ym" +
+        "hen {0} chwarter|few=ymhen {0} chwarter|many=ymhen {0} chwarter|ot" +
+        "her=ymhen {0} chwarter\n" +
+        "past-quarter zero={0} o chwarteri yn ôl|one={0} chwarter yn ôl|two" +
+        "={0} chwarter yn ôl|few={0} chwarter yn ôl|many={0} chwarter yn ôl" +
+        "|other={0} o chwarteri yn ôl\n" +
+        "near-year -1=llynedd|0=eleni|1=blwyddyn nesaf\n" +
+        "next-year zero=ymhen {0} o flynyddoedd|one=ymhen blwyddyn|two=ymhe" +
+        "n {0} flynedd|few=ymhen {0} blynedd|many=ymhen {0} blynedd|other=y" +
+        "mhen {0} mlynedd\n" +
+        "past-year zero={0} o flynyddoedd yn ôl|one=blwyddyn yn ôl|two={0} " +
+        "flynedd yn ôl|few={0} o flynyddoedd yn ôl|many={0} o flynyddoedd y" +
+        "n ôl|other={0} o flynyddoedd yn ôl\n" +
+        "and {0} a(c) {1}|{0}, {1}|{0}, {1}|{0}, a(c) {1}\n" +
+        "or {0} neu {1}|{0}, {1}|{0}, {1}|{0} neu {1}\n"
+}
+
+// Holds da.
+fn language19() String {
+    "[da \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$AUD AU$\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$DKK kr.\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY JP¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD US$\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide januar|februar|marts|april|maj|juni|juli|august|septem" +
+        "ber|oktober|november|december\n" +
+        "days-wide søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag\n" +
+        "months-short jan.|feb.|mar.|apr.|maj|jun.|jul.|aug.|sep.|okt.|nov." +
+        "|dec.\n" +
+        "days-short søn.|man.|tirs.|ons.|tors.|fre.|lør.\n" +
+        "own-months-wide januar|februar|marts|april|maj|juni|juli|august|se" +
+        "ptember|oktober|november|december\n" +
+        "own-days-wide søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag\n" +
+        "own-months-short jan.|feb.|mar.|apr.|maj|jun.|jul.|aug.|sep.|okt.|" +
+        "nov.|dec.\n" +
+        "own-days-short søn.|man.|tirs.|ons.|tors.|fre.|lør.\n" +
+        "halves AM|PM\n" +
+        "era e.Kr.\n" +
+        "dates EEEE 'den' d. MMMM y|d. MMMM y|d. MMM y|dd.MM.y\n" +
+        "times HH.mm.ss|HH.mm\n" +
+        "both {1} 'kl'. {0}|{1} 'kl'. {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=nu\n" +
+        "next-second one=om {0} sekund|other=om {0} sekunder\n" +
+        "past-second one=for {0} sekund siden|other=for {0} sekunder siden" +
+        "\n" +
+        "near-minute 0=dette minut\n" +
+        "next-minute one=om {0} minut|other=om {0} minutter\n" +
+        "past-minute one=for {0} minut siden|other=for {0} minutter siden\n" +
+        "near-hour 0=denne time\n" +
+        "next-hour one=om {0} time|other=om {0} timer\n" +
+        "past-hour one=for {0} time siden|other=for {0} timer siden\n" +
+        "near-day -2=i forgårs|-1=i går|0=i dag|1=i morgen|2=i overmorgen\n" +
+        "next-day one=om {0} dag|other=om {0} dage\n" +
+        "past-day one=for {0} dag siden|other=for {0} dage siden\n" +
+        "near-week -1=sidste uge|0=denne uge|1=næste uge\n" +
+        "next-week one=om {0} uge|other=om {0} uger\n" +
+        "past-week one=for {0} uge siden|other=for {0} uger siden\n" +
+        "near-month -1=sidste måned|0=denne måned|1=næste måned\n" +
+        "next-month one=om {0} måned|other=om {0} måneder\n" +
+        "past-month one=for {0} måned siden|other=for {0} måneder siden\n" +
+        "near-quarter -1=sidste kvartal|0=dette kvartal|1=næste kvartal\n" +
+        "next-quarter one=om {0} kvartal|other=om {0} kvartaler\n" +
+        "past-quarter one=for {0} kvartal siden|other=for {0} kvartaler sid" +
+        "en\n" +
+        "near-year -1=sidste år|0=i år|1=næste år\n" +
+        "next-year one=om {0} år|other=om {0} år\n" +
+        "past-year one=for {0} år siden|other=for {0} år siden\n" +
+        "and {0} og {1}|{0}, {1}|{0}, {1}|{0} og {1}\n" +
+        "or {0} eller {1}|{0}, {1}|{0}, {1}|{0} eller {1}\n" +
+        "[da-GL da\n"
+}
+
+// Holds de.
+fn language20() String {
+    "[de \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$ATS öS\n" +
+        "$AUD AU$\n" +
+        "$BGM BGK\n" +
+        "$BGO BGJ\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$DEM DM\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY ¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "months-wide Januar|Februar|März|April|Mai|Juni|Juli|August|Septemb" +
+        "er|Oktober|November|Dezember\n" +
+        "days-wide Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Sams" +
+        "tag\n" +
+        "months-short Jan.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sept.|Okt.|Nov" +
+        ".|Dez.\n" +
+        "days-short So.|Mo.|Di.|Mi.|Do.|Fr.|Sa.\n" +
+        "own-months-wide Januar|Februar|März|April|Mai|Juni|Juli|August|Sep" +
+        "tember|Oktober|November|Dezember\n" +
+        "own-days-wide Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|" +
+        "Samstag\n" +
+        "own-months-short Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez\n" +
+        "own-days-short So|Mo|Di|Mi|Do|Fr|Sa\n" +
+        "halves AM|PM\n" +
+        "era n. Chr.\n" +
+        "dates EEEE, d. MMMM y|d. MMMM y|dd.MM.y|dd.MM.yy\n" +
+        "times HH:mm:ss|HH:mm\n" +
+        "both {1} 'um' {0}|{1} 'um' {0}|{1}, {0}|{1}, {0}\n" +
+        "near-second 0=jetzt\n" +
+        "next-second one=in {0} Sekunde|other=in {0} Sekunden\n" +
+        "past-second one=vor {0} Sekunde|other=vor {0} Sekunden\n" +
+        "near-minute 0=in dieser Minute\n" +
+        "next-minute one=in {0} Minute|other=in {0} Minuten\n" +
+        "past-minute one=vor {0} Minute|other=vor {0} Minuten\n" +
+        "near-hour 0=in dieser Stunde\n" +
+        "next-hour one=in {0} Stunde|other=in {0} Stunden\n" +
+        "past-hour one=vor {0} Stunde|other=vor {0} Stunden\n" +
+        "near-day -2=vorgestern|-1=gestern|0=heute|1=morgen|2=übermorgen\n" +
+        "next-day one=in {0} Tag|other=in {0} Tagen\n" +
+        "past-day one=vor {0} Tag|other=vor {0} Tagen\n" +
+        "near-week -1=letzte Woche|0=diese Woche|1=nächste Woche\n" +
+        "next-week one=in {0} Woche|other=in {0} Wochen\n" +
+        "past-week one=vor {0} Woche|other=vor {0} Wochen\n" +
+        "near-month -1=letzten Monat|0=diesen Monat|1=nächsten Monat\n" +
+        "next-month one=in {0} Monat|other=in {0} Monaten\n" +
+        "past-month one=vor {0} Monat|other=vor {0} Monaten\n" +
+        "near-quarter -1=letztes Quartal|0=dieses Quartal|1=nächstes Quarta" +
+        "l\n" +
+        "next-quarter one=in {0} Quartal|other=in {0} Quartalen\n" +
+        "past-quarter one=vor {0} Quartal|other=vor {0} Quartalen\n" +
+        "near-year -1=letztes Jahr|0=dieses Jahr|1=nächstes Jahr\n" +
+        "next-year one=in {0} Jahr|other=in {0} Jahren\n" +
+        "past-year one=vor {0} Jahr|other=vor {0} Jahren\n" +
+        "and {0} und {1}|{0}, {1}|{0}, {1}|{0} und {1}\n" +
+        "or {0} oder {1}|{0}, {1}|{0}, {1}|{0} oder {1}\n" +
+        "[de-AT de\n" +
+        "signs ,|^s|-|+|%\n" +
+        "money ¤^s#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "months-wide Jänner|Februar|März|April|Mai|Juni|Juli|August|Septemb" +
+        "er|Oktober|November|Dezember\n" +
+        "months-short Jän.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sep.|Okt.|Nov." +
+        "|Dez.\n" +
+        "own-months-wide Jänner|Februar|März|April|Mai|Juni|Juli|August|Sep" +
+        "tember|Oktober|November|Dezember\n" +
+        "own-months-short Jän|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez\n" +
+        "[de-BE de\n" +
+        "[de-CH de\n" +
+        "signs .|'|-|+|%\n" +
+        "money-signs .|'\n" +
+        "percent #,##0%\n" +
+        "money ¤^s#,##0.00;¤-#,##0.00\n" +
+        "code ¤^s#,##0.00;¤-#,##0.00\n" +
+        "$EUR EUR\n" +
+        "[de-IT de\n" +
+        "months-wide Jänner|Februar|März|April|Mai|Juni|Juli|August|Septemb" +
+        "er|Oktober|November|Dezember\n" +
+        "months-short Jän.|Feb.|März|Apr.|Mai|Juni|Juli|Aug.|Sep.|Okt.|Nov." +
+        "|Dez.\n" +
+        "own-months-wide Jänner|Februar|März|April|Mai|Juni|Juli|August|Sep" +
+        "tember|Oktober|November|Dezember\n" +
+        "own-months-short Jän|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez\n" +
+        "[de-LI de\n" +
+        "signs .|'|-|+|%\n" +
+        "money-signs .|'\n" +
+        "percent #,##0%\n" +
+        "money ¤^s#,##0.00\n" +
+        "code ¤^s#,##0.00\n" +
+        "$EUR EUR\n" +
+        "[de-LU de\n" +
+        "$LUF F\n"
+}
+
+// Holds dsb.
+fn language21() String {
+    "[dsb \n" +
+        "signs ,|.|-|+|%\n" +
+        "least 1\n" +
+        "money-signs ,|.\n" +
+        "number #,##0.###\n" +
+        "percent #,##0^s%\n" +
+        "money #,##0.00^s¤\n" +
+        "code #,##0.00^s¤\n" +
+        "$BRL R$\n" +
+        "$CAD CA$\n" +
+        "$CNY CN¥\n" +
+        "$EUR €\n" +
+        "$GBP £\n" +
+        "$HKD HK$\n" +
+        "$ILS ₪\n" +
+        "$INR ₹\n" +
+        "$JPY ¥\n" +
+        "$KRW ₩\n" +
+        "$MXN MX$\n" +
+        "$NZD NZ$\n" +
+        "$PHP ₱\n" +
+        "$PLN zł\n" +
+        "$THB ฿\n" +
+        "$TWD NT$\n" +
+        "$USD $\n" +
+        "$VND ₫\n" +
+        "$XAF FCFA\n" +
+        "$XCD EC$\n" +
+        "$XCG Cg.\n" +
+        "$XOF F^nCFA\n" +
+        "$XPF CFPF\n" +
+        "$XXX ¤\n" +
+        "months-wide januara|februara|měrca|apryla|maja|junija|julija|awgus" +
+        "ta|septembra|oktobra|nowembra|decembra\n" +
+        "days-wide njeźela|pónjeźele|wałtora|srjoda|stwórtk|pětk|sobota\n" +
+        "months-short jan.|feb.|měr.|apr.|maj.|jun.|jul.|awg.|sep.|okt.|now" +
+        ".|dec.\n" +
+        "days-short nje|pón|wał|srj|stw|pět|sob\n" +
+        "own-months-wide januar|februar|měrc|apryl|maj|junij|julij|awgust|s" +
+        "eptember|oktober|nowember|december\n" +
+        "own-days-wide njeźela|pónjeźele|wałtora|srjoda|stwórtk|pětk|sobota" +
+        "\n" +
+        "own-months-short jan|feb|měr|apr|maj|jun|jul|awg|sep|okt|now|dec\n" +
+        "own-days-short nje|pón|wał|srj|stw|pět|sob\n" +
+        "halves dop.|wótp.\n" +
+        "era pó Chr.n.\n" +
+        "dates EEEE, d. MMMM y|d. MMMM y|d.M.y|d.M.yy\n" +
+        "times H:mm:ss|H:mm\n" +
+        "both {1} 'zeger' {0}|{1} 'zeger' {0}|{1} {0}|{1} {0}\n" +
+        "near-second 0=něnto\n" +
+        "next-second one=za {0} sekundu|two=za {0} sekunźe|few=za {0} sekun" +
+        "dy|other=za {0} sekundow\n" +
+        "past-second one=pśed {0} sekundu|two=pśed {0} sekundoma|few=pśed {" +
+        "0} sekundami|other=pśed {0} sekundami\n" +
+        "near-minute 0=w toś tej minuśe\n" +
+        "next-minute one=za {0} minutu|two=za {0} minuśe|few=za {0} minuty|" +
+        "other=za {0} minutow\n" +
+        "past-minute one=pśed {0} minutu|two=pśed {0} minutoma|few=pśed {0}" +
+        " minutami|other=pśed {0} minutami\n" +
+        "near-hour 0=w toś tej góźinje\n" +
+        "next-hour one=za {0} góźinu|two=za {0} góźinje|few=za {0} góźiny|o" +
+        "ther=za {0} góźin\n" +
+        "past-hour one=pśed {0} góźinu|two=pśed {0} góźinoma|few=pśed {0} g" +
+        "óźinami|other=pśed {0} góźinami\n" +
+        "near-day -1=cora|0=źinsa|1=witśe\n" +
+        "next-day one=za {0} źeń|two=za {0} dnja|few=za {0} dny|other=za {0" +
+        "} dnjow\n" +
+        "past-day one=pśed {0} dnjom|two=pśed {0} dnjoma|few=pśed {0} dnjam" +
+        "i|other=pśed {0} dnjami\n" +
+        "near-week -1=zajźony tyźeń|0=ten tyźeń|1=pśiducy tyźeń\n" +
+        "next-week one=za {0} tyźeń|two=za {0} tyźenja|few=za {0} tyźenje|o" +
+        "ther=za {0} tyźenjow\n" +
+        "past-week one=pśed {0} tyźenjom|two=pśed {0} tyźenjoma|few=pśed {0" +
+        "} tyźenjami|other=pśed {0} tyźenjami\n" +
+        "near-month -1=zajźony mjasec|0=ten mjasec|1=pśiducy mjasec\n" +
+        "next-month one=za {0} mjasec|two=za {0} mjaseca|few=za {0} mjasecy" +
+        "|other=za {0} mjasecow\n" +
+        "past-month one=pśed {0} mjasecom|two=pśed {0} mjasecoma|few=pśed {" +
+        "0} mjasecami|other=pśed {0} mjasecami\n" +
+        "near-quarter -1=zajźony kwartal|0=toś ten kwartal|1=pśiducy kwarta" +
+        "l\n" +
+        "next-quarter one=za {0} kwartal|two=za {0} kwartala|few=za {0} kwa" +
+        "rtale|other=za {0} kwartalow\n" +
+        "past-quarter one=pśed {0} kwartalom|two=pśed {0} kwartaloma|few=pś" +
+        "ed {0} kwartalami|other=pśed {0} kwartalami\n" +
+        "near-year -1=łoni|0=lětosa|1=znowa\n" +
+        "next-year one=za {0} lěto|two=za {0} lěśe|few=za {0} lěta|other=za" +
+        " {0} lět\n" +
+        "past-year one=pśed {0} lětom|two=pśed {0} lětoma|few=pśed {0} lěta" +
+        "mi|other=pśed {0} lětami\n" +
+        "and {0} a {1}|{0}, {1}|{0}, {1}|{0} a {1}\n" +
+        "or {0} abo {1}|{0}, {1}|{0}, {1}|{0} abo {1}\n"
+}

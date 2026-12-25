@@ -1,0 +1,533 @@
+package i18n
+
+// Lists the languages that are known.
+fn languageNames() String {
+    "af\n" +
+        "ak\n" +
+        "am\n" +
+        "ar\n" +
+        "as\n" +
+        "az\n" +
+        "ba\n" +
+        "be\n" +
+        "bg\n" +
+        "blo\n" +
+        "bn\n" +
+        "br\n" +
+        "bs\n" +
+        "ca\n" +
+        "ceb\n" +
+        "chr\n" +
+        "cs\n" +
+        "cv\n" +
+        "cy\n" +
+        "da\n" +
+        "de\n" +
+        "dsb\n" +
+        "el\n" +
+        "en\n" +
+        "eo\n" +
+        "es\n" +
+        "et\n" +
+        "eu\n" +
+        "fa\n" +
+        "fi\n" +
+        "fil\n" +
+        "fo\n" +
+        "fr\n" +
+        "ga\n" +
+        "gd\n" +
+        "gl\n" +
+        "gu\n" +
+        "ha\n" +
+        "he\n" +
+        "hi\n" +
+        "hr\n" +
+        "hsb\n" +
+        "ht\n" +
+        "hu\n" +
+        "hy\n" +
+        "ia\n" +
+        "id\n" +
+        "ig\n" +
+        "is\n" +
+        "it\n" +
+        "ja\n" +
+        "jv\n" +
+        "ka\n" +
+        "kk\n" +
+        "km\n" +
+        "kn\n" +
+        "ko\n" +
+        "kok\n" +
+        "ky\n" +
+        "lo\n" +
+        "lt\n" +
+        "lv\n" +
+        "mi\n" +
+        "mk\n" +
+        "ml\n" +
+        "mn\n" +
+        "mr\n" +
+        "ms\n" +
+        "my\n" +
+        "nb\n" +
+        "ne\n" +
+        "nl\n" +
+        "nn\n" +
+        "no\n" +
+        "or\n" +
+        "pa\n" +
+        "pcm\n" +
+        "pl\n" +
+        "ps\n" +
+        "pt\n" +
+        "qu\n" +
+        "rm\n" +
+        "ro\n" +
+        "ru\n" +
+        "sc\n" +
+        "sd\n" +
+        "shn\n" +
+        "si\n" +
+        "sk\n" +
+        "sl\n" +
+        "so\n" +
+        "sq\n" +
+        "sr\n" +
+        "sv\n" +
+        "sw\n" +
+        "ta\n" +
+        "te\n" +
+        "tg\n" +
+        "th\n" +
+        "ti\n" +
+        "tk\n" +
+        "tr\n" +
+        "tt\n" +
+        "uk\n" +
+        "und\n" +
+        "ur\n" +
+        "uz\n" +
+        "vec\n" +
+        "vi\n" +
+        "wo\n" +
+        "xh\n" +
+        "yo\n" +
+        "yue\n" +
+        "zh\n" +
+        "zu\n"
+}
+
+// Holds languages and their rules for counts.
+fn cardinals() String {
+    "am as bn doi fa gu hi kn kok kok-Latn pcm zu;one:i = 0 or n = 1\n" +
+        "shi;one:i = 0 or n = 1|few:n = 2..10\n" +
+        "ff hy kab;one:i = 0,1\n" +
+        "fr;one:i = 0,1|many:e = 0 and i != 0 and i % 1000000 = 0 and v = 0" +
+        " or e != 0..5\n" +
+        "pt;one:i = 0..1|many:e = 0 and i != 0 and i % 1000000 = 0 and v = " +
+        "0 or e != 0..5\n" +
+        "ast de en et fi fy gl ia ie io lij nl sc sv sw ur yi;one:i = 1 and" +
+        " v = 0\n" +
+        "he;one:i = 1 and v = 0 or i = 0 and v != 0|two:i = 2 and v = 0\n" +
+        "cs sk;one:i = 1 and v = 0|few:i = 2..4 and v = 0|many:v != 0\n" +
+        "mo ro;one:i = 1 and v = 0|few:v != 0 or n = 0 or n != 1 and n % 10" +
+        "0 = 1..19\n" +
+        "pl;one:i = 1 and v = 0|few:v = 0 and i % 10 = 2..4 and i % 100 != " +
+        "12..14|many:v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10" +
+        " = 5..9 or v = 0 and i % 100 = 12..14\n" +
+        "ca it lld pt-PT scn vec;one:i = 1 and v = 0|many:e = 0 and i != 0 " +
+        "and i % 1000000 = 0 and v = 0 or e != 0..5\n" +
+        "br;one:n % 10 = 1 and n % 100 != 11,71,91|two:n % 10 = 2 and n % 1" +
+        "00 != 12,72,92|few:n % 10 = 3..4,9 and n % 100 != 10..19,70..79,90" +
+        "..99|many:n != 0 and n % 1000000 = 0\n" +
+        "lt;one:n % 10 = 1 and n % 100 != 11..19|few:n % 10 = 2..9 and n % " +
+        "100 != 11..19|many:f != 0\n" +
+        "be;one:n % 10 = 1 and n % 100 != 11|few:n % 10 = 2..4 and n % 100 " +
+        "!= 12..14|many:n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14\n" +
+        "sgs;one:n % 10 = 1 and n % 100 != 11|two:n = 2|few:n != 2 and n % " +
+        "10 = 2..9 and n % 100 != 11..19|many:f != 0\n" +
+        "si;one:n = 0,1 or i = 0 and f = 1\n" +
+        "ak bho csw guw ln mg nso pa ti wa;one:n = 0..1\n" +
+        "tzm;one:n = 0..1 or n = 11..99\n" +
+        "af an asa az bal bem bez bg brx ce cgg chr ckb dv ee el eo eu fo f" +
+        "ur gsw ha haw hu jgo jmc ka kaj kcg kk kkj kl ks ksb ku ky lb lg m" +
+        "as mgo ml mn mr nah nb nd ne nn nnh no nr ny nyn om or os pap ps r" +
+        "m rof rwk saq sd sdh seh sn so sq ss ssy st syr ta te teo tig tk t" +
+        "n tr ts ug uz ve vo vun wae xh xog;one:n = 1\n" +
+        "da;one:n = 1 or t != 0 and i = 0,1\n" +
+        "gd;one:n = 1,11|two:n = 2,12|few:n = 3..10,13..19\n" +
+        "es;one:n = 1|many:e = 0 and i != 0 and i % 1000000 = 0 and v = 0 o" +
+        "r e != 0..5\n" +
+        "iu naq sat se sma smi smj smn sms;one:n = 1|two:n = 2\n" +
+        "mt;one:n = 1|two:n = 2|few:n = 0 or n % 100 = 3..10|many:n % 100 =" +
+        " 11..19\n" +
+        "ga;one:n = 1|two:n = 2|few:n = 3..6|many:n = 7..10\n" +
+        "is;one:t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t " +
+        "% 100 != 11\n" +
+        "mk;one:v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f " +
+        "% 100 != 11\n" +
+        "bs hr sh sr;one:v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 =" +
+        " 1 and f % 100 != 11|few:v = 0 and i % 10 = 2..4 and i % 100 != 12" +
+        "..14 or f % 10 = 2..4 and f % 100 != 12..14\n" +
+        "ru uk;one:v = 0 and i % 10 = 1 and i % 100 != 11|few:v = 0 and i %" +
+        " 10 = 2..4 and i % 100 != 12..14|many:v = 0 and i % 10 = 0 or v = " +
+        "0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14\n" +
+        "gv;one:v = 0 and i % 10 = 1|two:v = 0 and i % 10 = 2|few:v = 0 and" +
+        " i % 100 = 0,20,40,60,80|many:v != 0\n" +
+        "dsb hsb;one:v = 0 and i % 100 = 1 or f % 100 = 1|two:v = 0 and i %" +
+        " 100 = 2 or f % 100 = 2|few:v = 0 and i % 100 = 3..4 or f % 100 = " +
+        "3..4\n" +
+        "sl;one:v = 0 and i % 100 = 1|two:v = 0 and i % 100 = 2|few:v = 0 a" +
+        "nd i % 100 = 3..4 or v != 0\n" +
+        "ceb fil tl;one:v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or" +
+        " v != 0 and f % 10 != 4,6,9\n" +
+        "lv prg;zero:n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = " +
+        "11..19|one:n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 an" +
+        "d f % 100 != 11 or v != 2 and f % 10 = 1\n" +
+        "lag;zero:n = 0|one:i = 0,1 and n != 0\n" +
+        "blo cv ksh;zero:n = 0|one:n = 1\n" +
+        "kw;zero:n = 0|one:n = 1|two:n % 100 = 2,22,42,62,82 or n % 1000 = " +
+        "0 and n % 100000 = 1000..20000,40000,60000,80000 or n != 0 and n %" +
+        " 1000000 = 100000|few:n % 100 = 3,23,43,63,83|many:n != 1 and n % " +
+        "100 = 1,21,41,61,81\n" +
+        "ar ars;zero:n = 0|one:n = 1|two:n = 2|few:n % 100 = 3..10|many:n %" +
+        " 100 = 11..99\n" +
+        "cy;zero:n = 0|one:n = 1|two:n = 2|few:n = 3|many:n = 6\n"
+}
+
+// Holds languages and their rules for places in a row.
+fn ordinals() String {
+    "be;few:n % 10 = 2,3 and n % 100 != 12,13\n" +
+        "uk;few:n % 10 = 3 and n % 100 != 13\n" +
+        "tk;few:n % 10 = 6,9 or n = 10\n" +
+        "kk;many:n % 10 = 6 or n % 10 = 9 or n % 10 = 0 and n != 0\n" +
+        "it lld sc vec;many:n = 11,8,80,800\n" +
+        "lij scn;many:n = 11,8,80..89,800..899\n" +
+        "mk;one:i % 10 = 1 and i % 100 != 11|two:i % 10 = 2 and i % 100 != " +
+        "12|many:i % 10 = 7,8 and i % 100 != 17,18\n" +
+        "az;one:i % 10 = 1,2,5,7,8 or i % 100 = 20,50,70,80|few:i % 10 = 3," +
+        "4 or i % 1000 = 100,200,300,400,500,600,700,800,900|many:i = 0 or " +
+        "i % 10 = 6 or i % 100 = 40,60,90\n" +
+        "ka;one:i = 1|many:i = 0 or i % 100 = 2..20,40,60,80\n" +
+        "en;one:n % 10 = 1 and n % 100 != 11|two:n % 10 = 2 and n % 100 != " +
+        "12|few:n % 10 = 3 and n % 100 != 13\n" +
+        "sv;one:n % 10 = 1,2 and n % 100 != 11,12\n" +
+        "bal fil fr ga hy lo mo ms ro tl vi;one:n = 1\n" +
+        "gd;one:n = 1,11|two:n = 2,12|few:n = 3,13\n" +
+        "ca;one:n = 1,3|two:n = 2|few:n = 4\n" +
+        "hu;one:n = 1,5\n" +
+        "as bn;one:n = 1,5,7,8,9,10|two:n = 2,3|few:n = 4|many:n = 6\n" +
+        "or;one:n = 1,5,7..9|two:n = 2,3|few:n = 4|many:n = 6\n" +
+        "ne;one:n = 1..4\n" +
+        "kw;one:n = 1..4 or n % 100 = 1..4,21..24,41..44,61..64,81..84|many" +
+        ":n = 5 or n % 100 = 5\n" +
+        "sq;one:n = 1|many:n % 10 = 4 and n % 100 != 14\n" +
+        "kok kok-Latn mr;one:n = 1|two:n = 2,3|few:n = 4\n" +
+        "gu hi;one:n = 1|two:n = 2,3|few:n = 4|many:n = 6\n" +
+        "blo;zero:i = 0|one:i = 1|few:i = 2,3,4,5,6\n" +
+        "cy;zero:n = 0,7,8,9|one:n = 1|two:n = 2|few:n = 3,4|many:n = 5,6\n"
+}
+
+// Holds other names of locales.
+fn aliases() String {
+    "kk-AF kk-Arab\n" +
+        "kk-CN kk-Arab\n" +
+        "kk-IR kk-Arab\n" +
+        "kk-MN kk-Arab\n" +
+        "sr-ME sr-Latn-ME\n" +
+        "sr-RO sr-Latn\n" +
+        "sr-TR sr-Latn\n" +
+        "und-AZ az-Latn\n" +
+        "und-BA bs-Latn\n" +
+        "und-CN zh-Hans\n" +
+        "und-HK zh-Hant-HK\n" +
+        "und-ME sr-Latn-ME\n" +
+        "und-MO zh-Hant-MO\n" +
+        "und-RS sr-Cyrl\n" +
+        "und-TW zh-Hant\n" +
+        "und-UZ uz-Latn\n" +
+        "yue-CN yue-Hans\n" +
+        "zh-AU zh-Hant\n" +
+        "zh-BN zh-Hant\n" +
+        "zh-GB zh-Hant\n" +
+        "zh-GF zh-Hant\n" +
+        "zh-HK zh-Hant-HK\n" +
+        "zh-ID zh-Hant\n" +
+        "zh-MO zh-Hant-MO\n" +
+        "zh-PA zh-Hant\n" +
+        "zh-PF zh-Hant\n" +
+        "zh-PH zh-Hant\n" +
+        "zh-SR zh-Hant\n" +
+        "zh-TH zh-Hant\n" +
+        "zh-TW zh-Hant\n" +
+        "zh-US zh-Hant\n" +
+        "zh-VN zh-Hant\n" +
+        "alb sq\n" +
+        "als sq\n" +
+        "arb ar\n" +
+        "arm hy\n" +
+        "azj az\n" +
+        "baq eu\n" +
+        "bur my\n" +
+        "chi zh\n" +
+        "cmn zh\n" +
+        "cze cs\n" +
+        "drh mn\n" +
+        "drw fa-AF\n" +
+        "dut nl\n" +
+        "ekk et\n" +
+        "fat ak\n" +
+        "fre fr\n" +
+        "geo ka\n" +
+        "ger de\n" +
+        "gom kok\n" +
+        "gre el\n" +
+        "ice is\n" +
+        "in id\n" +
+        "iw he\n" +
+        "jw jv\n" +
+        "khk mn\n" +
+        "lvs lv\n" +
+        "mac mk\n" +
+        "mao mi\n" +
+        "may ms\n" +
+        "mo ro\n" +
+        "npi ne\n" +
+        "ory or\n" +
+        "pbu ps\n" +
+        "per fa\n" +
+        "pes fa\n" +
+        "prp gu\n" +
+        "quz qu\n" +
+        "rum ro\n" +
+        "scc sr\n" +
+        "scr hr\n" +
+        "sh sr-Latn\n" +
+        "slo sk\n" +
+        "src sc\n" +
+        "swh sw\n" +
+        "tl fil\n" +
+        "tnf fa-AF\n" +
+        "tw ak\n" +
+        "uzn uz\n" +
+        "wel cy\n" +
+        "zsm ms\n"
+}
+
+// Holds counts of digits after the point, and the currencies.
+fn moneyDigits() String {
+    "0 ADP AFN ALL BIF BYR CLP COP DJF ESP GNF HUF IDR IQD IRR ISK ITL " +
+        "JPY KMF KPW KRW LAK LBP LUF MGA MGF MMK MRO PKR PYG RWF SLL SOS ST" +
+        "D SYP TMM TRL UGX UYI VND VUV XAF XOF XPF YER ZMK ZWD\n" +
+        "3 BHD JOD KWD LYD OMR TND\n" +
+        "4 CLF UYW\n"
+}
+
+// Returns the text of a language.
+fn languageText(at usize) String {
+    const ten Option<usize> = .Some(at / 10)
+    match ten {
+        Some(0): languages0(.Some(at % 10))
+        Some(1): languages1(.Some(at % 10))
+        Some(2): languages2(.Some(at % 10))
+        Some(3): languages3(.Some(at % 10))
+        Some(4): languages4(.Some(at % 10))
+        Some(5): languages5(.Some(at % 10))
+        Some(6): languages6(.Some(at % 10))
+        Some(7): languages7(.Some(at % 10))
+        Some(8): languages8(.Some(at % 10))
+        Some(9): languages9(.Some(at % 10))
+        Some(10): languages10(.Some(at % 10))
+        Some(11): languages11(.Some(at % 10))
+        _: ""
+    }
+}
+
+fn languages0(at Option<usize>) String {
+    match at {
+        Some(0): language0()
+        Some(1): language1()
+        Some(2): language2()
+        Some(3): language3()
+        Some(4): language4()
+        Some(5): language5()
+        Some(6): language6()
+        Some(7): language7()
+        Some(8): language8()
+        Some(9): language9()
+        _: ""
+    }
+}
+
+fn languages1(at Option<usize>) String {
+    match at {
+        Some(0): language10()
+        Some(1): language11()
+        Some(2): language12()
+        Some(3): language13()
+        Some(4): language14()
+        Some(5): language15()
+        Some(6): language16()
+        Some(7): language17()
+        Some(8): language18()
+        Some(9): language19()
+        _: ""
+    }
+}
+
+fn languages2(at Option<usize>) String {
+    match at {
+        Some(0): language20()
+        Some(1): language21()
+        Some(2): language22()
+        Some(3): language23()
+        Some(4): language24()
+        Some(5): language25()
+        Some(6): language26()
+        Some(7): language27()
+        Some(8): language28()
+        Some(9): language29()
+        _: ""
+    }
+}
+
+fn languages3(at Option<usize>) String {
+    match at {
+        Some(0): language30()
+        Some(1): language31()
+        Some(2): language32()
+        Some(3): language33()
+        Some(4): language34()
+        Some(5): language35()
+        Some(6): language36()
+        Some(7): language37()
+        Some(8): language38()
+        Some(9): language39()
+        _: ""
+    }
+}
+
+fn languages4(at Option<usize>) String {
+    match at {
+        Some(0): language40()
+        Some(1): language41()
+        Some(2): language42()
+        Some(3): language43()
+        Some(4): language44()
+        Some(5): language45()
+        Some(6): language46()
+        Some(7): language47()
+        Some(8): language48()
+        Some(9): language49()
+        _: ""
+    }
+}
+
+fn languages5(at Option<usize>) String {
+    match at {
+        Some(0): language50()
+        Some(1): language51()
+        Some(2): language52()
+        Some(3): language53()
+        Some(4): language54()
+        Some(5): language55()
+        Some(6): language56()
+        Some(7): language57()
+        Some(8): language58()
+        Some(9): language59()
+        _: ""
+    }
+}
+
+fn languages6(at Option<usize>) String {
+    match at {
+        Some(0): language60()
+        Some(1): language61()
+        Some(2): language62()
+        Some(3): language63()
+        Some(4): language64()
+        Some(5): language65()
+        Some(6): language66()
+        Some(7): language67()
+        Some(8): language68()
+        Some(9): language69()
+        _: ""
+    }
+}
+
+fn languages7(at Option<usize>) String {
+    match at {
+        Some(0): language70()
+        Some(1): language71()
+        Some(2): language72()
+        Some(3): language73()
+        Some(4): language74()
+        Some(5): language75()
+        Some(6): language76()
+        Some(7): language77()
+        Some(8): language78()
+        Some(9): language79()
+        _: ""
+    }
+}
+
+fn languages8(at Option<usize>) String {
+    match at {
+        Some(0): language80()
+        Some(1): language81()
+        Some(2): language82()
+        Some(3): language83()
+        Some(4): language84()
+        Some(5): language85()
+        Some(6): language86()
+        Some(7): language87()
+        Some(8): language88()
+        Some(9): language89()
+        _: ""
+    }
+}
+
+fn languages9(at Option<usize>) String {
+    match at {
+        Some(0): language90()
+        Some(1): language91()
+        Some(2): language92()
+        Some(3): language93()
+        Some(4): language94()
+        Some(5): language95()
+        Some(6): language96()
+        Some(7): language97()
+        Some(8): language98()
+        Some(9): language99()
+        _: ""
+    }
+}
+
+fn languages10(at Option<usize>) String {
+    match at {
+        Some(0): language100()
+        Some(1): language101()
+        Some(2): language102()
+        Some(3): language103()
+        Some(4): language104()
+        Some(5): language105()
+        Some(6): language106()
+        Some(7): language107()
+        Some(8): language108()
+        Some(9): language109()
+        _: ""
+    }
+}
+
+fn languages11(at Option<usize>) String {
+    match at {
+        Some(0): language110()
+        Some(1): language111()
+        Some(2): language112()
+        Some(3): language113()
+        Some(4): language114()
+        _: ""
+    }
+}

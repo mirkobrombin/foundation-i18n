@@ -1,0 +1,141 @@
+package i18n
+
+import decimal
+import octets
+import std.parse
+
+// The parts of a number that rules ask for. Digits past the twelfth are only
+// kept as a mark that there are more, for no rule looks at them.
+struct operands {
+    whole u64
+    // Holds the digits after the point, and those without zeros at the end.
+    visible u64
+    trimmed u64
+    count u64
+}
+
+fn operandsOf(value decimal.Decimal) operands {
+    const written = octets.FromText(value.Abs().Text())
+    const point = written.Find(46, 0) else {
+        return operands {
+            whole = lastDigits(written, 0, written.Len())
+            visible = 0
+            trimmed = 0
+            count = 0
+        }
+    }
+    var end = written.Len()
+    while end > point + 1 && written.At(end - 1) == 48 {
+        end -= 1
+    }
+    operands {
+        whole = lastDigits(written, 0, point)
+        visible = lastDigits(written, point + 1, written.Len())
+        trimmed = lastDigits(written, point + 1, end)
+        count = u64.From(written.Len() - point - 1)
+    }
+}
+
+fn lastDigits(data octets.Octets, from usize, end usize) u64 {
+    var out u64 = 0
+    var at = from
+    if end - from > 12 {
+        at = end - 12
+        out = 1
+    }
+    while at < end {
+        out = out * 10 + (data.At(at) - 48)
+        at += 1
+    }
+    out
+}
+
+methods operands {
+    fn at(self, name String) u64 {
+        if name == "i" || name == "n" return self.whole
+        if name == "v" return self.count
+        if name == "f" return self.visible
+        if name == "t" return self.trimmed
+        // The power of ten of a short number, which these never are.
+        0
+    }
+
+    // Tells whether a rule such as `i % 10 = 2..4 and v = 0` fits.
+    fn fit(self, rule String) bool {
+        const words = cut(rule, 32)
+        var at usize = 0
+        var isRow = true
+        while at < words.Len() {
+            const name = lineAt(words, at)
+            at += 1
+            var value = self.at(name)
+            if lineAt(words, at) == "%" {
+                value = value % number(lineAt(words, at + 1))
+                at += 2
+            }
+            const isTurned = lineAt(words, at) == "!="
+            const isExact = name != "n" || self.trimmed == 0
+            const isIn = isExact && isInside(value, lineAt(words, at + 1))
+            isRow = isRow && isIn != isTurned
+            const next = lineAt(words, at + 2)
+            at += 3
+            if next == "or" && isRow return true
+            if next == "or" {
+                isRow = true
+            }
+        }
+        isRow
+    }
+}
+
+fn number(value String) u64 {
+    const out = parse.U64(value) else {
+        return 1
+    }
+    out
+}
+
+// Tells whether a number is in a list such as `0,2..4`.
+fn isInside(value u64, list String) bool {
+    var out = false
+    cut(list, 44).Each(fn(at usize, one String) void capture(value, &out) {
+        const data = octets.FromText(one)
+        const dots = data.Find(46, 0) else {
+            out = out || value == number(one)
+            return
+        }
+        const first = number(slice(data, 0, dots))
+        const last = number(slice(data, dots + 2, data.Len()))
+        out = out || (value >= first && value <= last)
+    })
+    out
+}
+
+fn chosen(rules String, value decimal.Decimal) String {
+    const operands = operandsOf(value)
+    var out = ""
+    cut(rules, 124).Each(fn(at usize, one String) void capture(operands, &out) {
+        const data = octets.FromText(one)
+        const end = data.Find(58, 0) else {
+            return
+        }
+        if out == "" && operands.fit(slice(data, end + 1, data.Len())) {
+            out = slice(data, 0, end)
+        }
+    })
+    if out == "" return "other"
+    out
+}
+
+methods Locale {
+    // Tells which form of a word a count needs: `zero`, `one`, `two`, `few`,
+    // `many` or `other`. The places count, so `1` and `1.0` may differ.
+    fn Plural(self, count decimal.Decimal) String {
+        chosen(self.cardinal, count)
+    }
+
+    // Tells which form a place in a row needs, as in 1st, 2nd and 3rd.
+    fn Ordinal(self, place i64) String {
+        chosen(self.ordinal, decimal.FromI64(place, 0))
+    }
+}

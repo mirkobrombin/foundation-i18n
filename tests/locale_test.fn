@@ -1,0 +1,115 @@
+package i18n
+
+import std.text
+import vec
+
+fn found(tag String) String {
+    const out = Find(tag) else {
+        return ""
+    }
+    text.Copy(out.Tag)
+}
+
+fn refusal(source String) String {
+    match ParseMessage(source) {
+        Ok(message): ""
+        Err(reason): reason
+    }
+}
+
+test "names of locales are understood" {
+    expect(found("it") == "it" && found("IT_ch.UTF-8@euro") == "it-CH")
+    expect(found("zh-TW") == "zh-Hant" && found("zh_hk") == "zh-Hant-HK")
+    expect(found("zh-CN") == "zh-Hans" || found("zh-CN") == "zh")
+    expect(found("it-US") == "it" && found("iw") == "he")
+    expect(found("de-DE-1996") == "de-DE" || found("de-DE-1996") == "de")
+    expect(found("") == "" && found("C") == "" && found("xx-YY") == "")
+    expect(found("tlh") == "" && found("-") == "")
+}
+
+test "the best language is chosen" {
+    const all = ["en", "it-IT", "pt-BR", "zh-Hant"]
+    expect(Choose("it-CH, en;q=0.8", all) == "it-IT")
+    expect(Choose("fr, pt;q=0.5, en;q=0.4", all) == "pt-BR")
+    expect(Choose("en;q=0.3,it;q=0.7", all) == "it-IT")
+    expect(Choose("it;q=0, fr", all) == "en")
+    expect(Choose("zh-HK", all) == "zh-Hant")
+    expect(Choose("*", all) == "en" && Choose("", all) == "en")
+    expect(Choose("it;q=nonsense;;,,;q=", all) == "en")
+    expect(Choose("it", []) == "")
+}
+
+test "parts of dates and signs have names" {
+    const it = localeOf("it")
+    expect(it.Month(12, false) == "dicembre" && it.Month(1, true) == "gen")
+    expect(it.Weekday(1, false) == "lunedì" && it.Weekday(7, true) == "dom")
+    expect(it.Month(0, false) == "" && it.Weekday(8, false) == "")
+    expect(it.Currency("EUR") == "€" && it.Currency("ZZZ") == "ZZZ")
+    expect(it.Integer(-1234567) == "-1.234.567")
+    const small = decimalOf("-0.004")
+    expect(it.Number(small, 2) == "0")
+    expect(it.And([]) == "")
+}
+
+test "large numbers stay exact" {
+    const en = localeOf("en")
+    const large = decimalOf("123456789012345678901234567890.123456789")
+    expect(en.Number(large, 9) ==
+        "123,456,789,012,345,678,901,234,567,890.123456789")
+    expect(localeOf("ru").Plural(decimalOf("100000000000000000021")) == "one")
+}
+
+test "broken messages are refused" {
+    const all = [
+        "{", "}", "{}", "{a", "{a b}", "{a, thing}", "{a, number, odd}",
+        "{a, plural}", "{a, plural, one {x}}", "{a, plural, some {x} other {}}",
+        "{a, plural, other x}", "{a, plural, other {x}", "{a, plural, =x {} ",
+        "{a, select, {x} other {}}", "{a, plural, offset:x other {}}",
+        "{a, date, tiny}"
+    ]
+    for one in all {
+        if refusal(one) == "" {
+            panic("taken: " + text.Copy(one))
+        }
+    }
+    expect(refusal("a {b") == "a bracket is not closed after b, at byte 4")
+    var deep = vec.NewText()
+    var at = 0
+    while at < 5000 {
+        deep.Add("{a, select, other {")
+        at += 1
+    }
+    expect(text.StartsWith(refusal(deep.Take()), "a message is too deep"))
+}
+
+test "a catalog says its messages" {
+    var catalog = NewCatalog($localeOf("it"))
+    const source = "{n, plural, one {# foto} other {# foto}} di {who}"
+    expect(isAdded($catalog.Add("photos", source)))
+    expect(!isAdded($catalog.Add("broken", "{")))
+    expect(catalog.Has("photos") && !catalog.Has("broken"))
+    var values = NewValues()
+    values.Integer("n", 12345)
+    const missing = "photos: the value is missing: who"
+    expect(said(catalog, "photos", values) == missing)
+    values.Text("who", "Bo {n}")
+    expect(said(catalog, "photos", values) == "12.345 foto di Bo {n}")
+    values.Text("n", "many")
+    const other = "photos: the value is no number: n"
+    expect(said(catalog, "photos", values) == other)
+    expect(said(catalog, "other", values) == "other: there is no message")
+}
+
+fn isAdded($result Result<void, String>) bool {
+    match result {
+        Ok: true
+        Err(reason): false
+    }
+}
+
+fn said(catalog Catalog, name String, values Values) String {
+    match catalog.Say(name, values) {
+        Ok(written): written
+        Err(reason): reason
+    }
+}

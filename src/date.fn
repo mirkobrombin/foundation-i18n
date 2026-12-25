@@ -1,0 +1,379 @@
+package i18n
+
+import datetime
+import decimal
+import octets
+import std.format
+import std.text
+import unicode
+import vec
+
+// How long a date or a time is written.
+enum Size {
+    // As in `Friday, December 25, 2026`.
+    Full
+    // As in `December 25, 2026`.
+    Long
+    // As in `Dec 25, 2026`.
+    Medium
+    // As in `12/25/26`.
+    Short
+}
+
+fn sizePlace(size Size) usize {
+    match size {
+        Full: 0
+        Long: 1
+        Medium: 2
+        Short: 3
+    }
+}
+
+// Writes a number with at least two digits.
+fn two(value i64) String {
+    if value < 10 && value >= 0 return "0" + format.I64(value)
+    format.I64(value)
+}
+
+fn place(value i64) usize {
+    usize.From(octets.Unsigned(value))
+}
+
+methods Locale {
+    // Writes the date of a moment. The calendar is the Gregorian one in all
+    // languages.
+    fn Date(self, date datetime.Date, size Size) String {
+        const noon = datetime.NewClock(12, 0, 0, 0) else {
+            panic("noon is missing")
+        }
+        const stamp = datetime.Combine(date, noon, 0)
+        self.pattern(self.part("dates", sizePlace(size)), stamp)
+    }
+
+    // Writes a time of day, `Short` without its seconds and all other sizes
+    // with them.
+    fn Time(self, stamp datetime.Stamp, size Size) String {
+        const isShort = size == .Short
+        const at usize = 1
+        const zero usize = 0
+        self.pattern(self.part("times", at if isShort else zero), stamp)
+    }
+
+    // Writes the date and the time of a moment, read at its own distance from
+    // UTC.
+    fn DateTime(
+        self,
+        stamp datetime.Stamp,
+        date Size,
+        time Size
+    ) String {
+        const day = self.Date(stamp.Date(), date)
+        const clock = self.Time(stamp, time)
+        const both = self.part("both", sizePlace(date))
+        filled(both, clock, day)
+    }
+
+    // Returns the name of a month from 1 to 12, as it stands alone.
+    fn Month(self, month i64, isShort bool) String {
+        if month < 1 || month > 12 return ""
+        const field = "own-months-short" if isShort else "own-months-wide"
+        self.part(field, place(month - 1))
+    }
+
+    // Returns the name of a day of the week from 1 for Monday to 7 for Sunday,
+    // as it stands alone.
+    fn Weekday(self, day i64, isShort bool) String {
+        if day < 1 || day > 7 return ""
+        const field = "own-days-short" if isShort else "own-days-wide"
+        self.part(field, place(day % 7))
+    }
+
+    fn pattern(self, pattern String, stamp datetime.Stamp) String {
+        const codes = unicode.Codes(pattern)
+        var out = vec.NewText()
+        var isQuoted = false
+        var at usize = 0
+        while at < codes.Len() {
+            const code = codes.At(at)
+            var end = at + 1
+            const isLetter = (code >= 97 && code <= 122) ||
+                (code >= 65 && code <= 90)
+            if code == 39 {
+                // Two of them stand for one that is meant.
+                if end < codes.Len() && codes.At(end) == 39 {
+                    out.Add("'")
+                    end += 1
+                } else {
+                    isQuoted = !isQuoted
+                }
+                at = end
+                continue
+            }
+            if isQuoted || !isLetter {
+                out.Add(oneCode(code))
+                at = end
+                continue
+            }
+            while end < codes.Len() && codes.At(end) == code {
+                end += 1
+            }
+            out.Add(self.dateField(code, end - at, stamp))
+            at = end
+        }
+        out.Take()
+    }
+
+    fn dateField(
+        self,
+        letter u64,
+        count usize,
+        stamp datetime.Stamp
+    ) String {
+        const date = stamp.Date()
+        const sign = oneCode(letter)
+        if sign == "y" {
+            if count == 2 return self.digits(two(date.Year % 100))
+            return self.digits(format.I64(date.Year))
+        }
+        if sign == "G" return self.field("era")
+        if sign == "M" || sign == "L" {
+            return self.monthField(date.Month, count, sign == "L")
+        }
+        if sign == "E" || sign == "c" {
+            const day = place(date.Weekday() % 7)
+            const start = "own-days-" if sign == "c" else "days-"
+            const end = "wide" if count == 4 else "short"
+            return self.part(start + end, day)
+        }
+        if sign == "d" return self.counted(date.Day, count)
+        self.timeField(sign, count, stamp)
+    }
+
+    fn monthField(self, month i64, count usize, isAlone bool) String {
+        if count < 3 return self.counted(month, count)
+        const start = "own-months-" if isAlone else "months-"
+        const end = "wide" if count == 4 else "short"
+        self.part(start + end, place(month - 1))
+    }
+
+    fn timeField(
+        self,
+        sign String,
+        count usize,
+        stamp datetime.Stamp
+    ) String {
+        const clock = stamp.Clock()
+        const half = clock.Hour % 12
+        if sign == "H" return self.counted(clock.Hour, count)
+        if sign == "h" {
+            const twelve i64 = 12
+            return self.counted(twelve if half == 0 else half, count)
+        }
+        if sign == "m" return self.counted(clock.Minute, count)
+        if sign == "s" return self.counted(clock.Second, count)
+        const late usize = 1
+        const early usize = 0
+        const isLate = clock.Hour >= 12
+        if sign == "a" return self.part("halves", late if isLate else early)
+        if sign == "B" return self.period(clock)
+        ""
+    }
+
+    fn counted(self, value i64, count usize) String {
+        if count == 2 return self.digits(two(value))
+        self.digits(format.I64(value))
+    }
+
+    // Names a part of the day, such as the early morning.
+    fn period(self, clock datetime.Clock) String {
+        const now = two(clock.Hour) + ":" + two(clock.Minute)
+        var out = ""
+        cut(self.field("periods"), 124).Each(
+            fn(at usize, one String) void capture(now, &out) {
+                const data = octets.FromText(one)
+                const time = octets.FromText(now)
+                if data.Len() < 12 {
+                    return
+                }
+                const isAfter = time.Compare(data.Part(0, 5)) >= 0
+                if isAfter && time.Compare(data.Part(6, 11)) < 0 {
+                    out = slice(data, 12, data.Len())
+                }
+            }
+        )
+        out
+    }
+}
+
+fn oneCode(code u64) String {
+    var one = vec.NewWords()
+    one.Push(code)
+    unicode.FromCodes(one)
+}
+
+// Puts two values into a pattern with the places `{0}` and `{1}`. Text in
+// single quotes is only text.
+fn filled(pattern String, zero String, one String) String {
+    const data = octets.FromText(pattern)
+    var out = octets.New()
+    var at usize = 0
+    while at < data.Len() {
+        const isPlace = data.At(at) == 123 && at + 2 < data.Len()
+        if isPlace {
+            const isZero = data.At(at + 1) == 48
+            out.AddText(zero if isZero else one)
+            at += 3
+            continue
+        }
+        if data.At(at) != 39 {
+            out.Push(data.At(at))
+        }
+        at += 1
+    }
+    slice(out, 0, out.Len())
+}
+
+// Something that time is counted in.
+enum Unit {
+    // The shortest unit.
+    Second
+    // Sixty seconds.
+    Minute
+    // Sixty minutes.
+    Hour
+    // A day.
+    Day
+    // Seven days.
+    Week
+    // A month of the calendar.
+    Month
+    // Three months.
+    Quarter
+    // The longest unit.
+    Year
+}
+
+fn unitName(unit Unit) String {
+    match unit {
+        Second: "second"
+        Minute: "minute"
+        Hour: "hour"
+        Day: "day"
+        Week: "week"
+        Month: "month"
+        Quarter: "quarter"
+        Year: "year"
+    }
+}
+
+methods Locale {
+    // Tells how far away something is, such as `in 3 days` or, below zero,
+    // `3 days ago`.
+    fn Relative(self, count i64, unit Unit) String {
+        const start = "past-" if count < 0 else "next-"
+        const amount = decimal.FromI64(count, 0).Abs()
+        const form = self.Plural(amount)
+        const field = start + unitName(unit)
+        const number = self.Number(amount, 0)
+        const pattern = self.named(field, form) else {
+            const other = self.named(field, "other") else {
+                return number
+            }
+            return filled(other, number, "")
+        }
+        filled(pattern, number, "")
+    }
+
+    // Does the same, but says `yesterday` or `next year` where the language has
+    // such words.
+    fn Near(self, count i64, unit Unit) String {
+        const name = "near-" + unitName(unit)
+        const found = self.named(name, format.I64(count)) else {
+            return self.Relative(count, unit)
+        }
+        found
+    }
+
+    // Joins words as in `one, two, and three`.
+    fn And(self, words [String]) String {
+        self.joined("and", words)
+    }
+
+    // Joins words as in `one, two, or three`.
+    fn Or(self, words [String]) String {
+        self.joined("or", words)
+    }
+
+    // Changes the word before the last one where its sound or its script asks
+    // for it, as in `padre e hijo`.
+    fn fitted(self, pattern String, word String) String {
+        const language = languageOf(self.Tag)
+        if language == "es" return spanish(pattern, word)
+        if language != "he" return text.Copy(pattern)
+        const codes = unicode.Codes(word)
+        if codes.Len() > 0 && unicode.Script(codes.At(0)) == "Hebrew" {
+            return text.Copy(pattern)
+        }
+        changed(pattern, "ו{1}", "ו-{1}")
+    }
+
+    fn joined(self, field String, words [String]) String {
+        const patterns = cut(self.field(field), 124)
+        var out = ""
+        // Each pattern has the places of what came before and of the next word.
+        for at, word in words {
+            if at == 0 {
+                out = text.Copy(word)
+                continue
+            }
+            const isLast = at + 1 == len(words)
+            var kind usize = 2
+            if at == 1 {
+                kind = 1
+            }
+            if isLast {
+                kind = 3
+            }
+            if len(words) == 2 {
+                kind = 0
+            }
+            var pattern = lineAt(patterns, kind)
+            if isLast {
+                pattern = self.fitted(pattern, word)
+            }
+            const next = filled(pattern, out, word)
+            out = next
+        }
+        out
+    }
+}
+
+fn spanish(pattern String, word String) String {
+    const sound = unicode.Lower(word)
+    // In `hielo` the first sound is another one.
+    const isOther = startsWithOne(sound, ["hia", "hie"])
+    if !isOther && startsWithOne(sound, ["i", "hi"]) {
+        return changed(pattern, " y ", " e ")
+    }
+    const isEleven = sound == "11" || text.StartsWith(sound, "11 ")
+    if isEleven || startsWithOne(sound, ["o", "ho", "8"]) {
+        return changed(pattern, " o ", " u ")
+    }
+    text.Copy(pattern)
+}
+
+fn startsWithOne(value String, starts [String]) bool {
+    for start in starts {
+        if text.StartsWith(value, start) return true
+    }
+    false
+}
+
+fn changed(value String, old String, next String) String {
+    const data = octets.FromText(value)
+    const part = octets.FromText(old)
+    const at = data.FindPart(part, 0) else {
+        return text.Copy(value)
+    }
+    slice(data, 0, at) + next + slice(data, at + part.Len(), data.Len())
+}

@@ -1,0 +1,117 @@
+package i18n
+
+import octets
+import std.text
+import vec
+
+struct wish {
+    tag String
+    // Counts thousandths, from 0 to 1000.
+    weight u64
+}
+
+// Chooses among the locales that a program has the one that fits best to the
+// header `Accept-Language` of a request, or to the name of a locale. When none
+// fits it gives the first one offered.
+fn Choose(accepted String, offered [String]) String {
+    var wishes = vec.New<wish>()
+    cut(accepted, 44).Each(
+        fn(at usize, one String) void capture(&wishes) {
+            // No honest header has more.
+            if wishes.Len() < 50 {
+                wishes.Push(wishOf(one))
+            }
+        }
+    )
+    wishes.Sort(fn(left wish, right wish) i32 {
+        if left.weight == right.weight return 0
+        if left.weight > right.weight return -1
+        1
+    })
+    var out = ""
+    wishes.Each(fn(at usize, one wish) void capture(offered, &out) {
+        if out == "" && one.weight > 0 {
+            out = nearest(one.tag, offered)
+        }
+    })
+    if out != "" return out
+    for one in offered {
+        return text.Copy(one)
+    }
+    ""
+}
+
+fn wishOf(value String) wish {
+    const parts = cut(value, 59)
+    var weight u64 = 1000
+    parts.Each(fn(at usize, one String) void capture(&weight) {
+        const data = octets.FromText(one)
+        const start = data.FindPart(octets.FromText("q="), 0) else {
+            return
+        }
+        if at > 0 {
+            weight = thousandths(data.Part(start + 2, data.Len()))
+        }
+    })
+    wish { tag = bare(lineAt(parts, 0)) weight = weight }
+}
+
+fn bare(value String) String {
+    const data = octets.FromText(value)
+    var out = octets.New()
+    var at usize = 0
+    while at < data.Len() {
+        if data.At(at) > 32 {
+            out.Push(data.At(at))
+        }
+        at += 1
+    }
+    slice(out, 0, out.Len())
+}
+
+// Reads a weight such as `0.8`.
+fn thousandths(data octets.Octets) u64 {
+    var out u64 = 0
+    var unit u64 = 1000
+    var at usize = 0
+    while at < data.Len() && unit > 0 {
+        const code = data.At(at)
+        if code >= 48 && code <= 57 {
+            out += (code - 48) * unit
+            unit = unit / 10
+        }
+        at += 1
+    }
+    if out > 1000 return 1000
+    out
+}
+
+// Finds the offered locale that shares most with a wish.
+fn nearest(tag String, offered [String]) String {
+    if tag == "*" {
+        for one in offered {
+            return text.Copy(one)
+        }
+    }
+    var name = whole(tag)
+    while name != "" {
+        for one in offered {
+            if whole(one) == name return text.Copy(one)
+        }
+        name = shorter(name)
+    }
+    // Better another country than another language.
+    const language = languageOf(whole(tag))
+    for one in offered {
+        if languageOf(whole(one)) == language return text.Copy(one)
+    }
+    ""
+}
+
+// Writes a name as the data has it, with its other name replaced.
+fn whole(tag String) String {
+    const name = tidy(tag)
+    const other = lineOf(aliases(), name)
+    if other == "" return name
+    other
+}
